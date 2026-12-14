@@ -90,6 +90,8 @@
       a: 'A projectile’s range on flat ground is <code>R = v² × sin 2θ ÷ g</code>. The range is largest at 45°. Try it in the <a href="#lab-proj">projectile lab</a>.' },
     { id: 'sound', tech: 1, keys: ['speed of sound'],
       a: 'Sound travels about <b>343 m/s</b> in air at 20 °C, which is about 0.0343 cm per microsecond. That number is in our ultrasonic sensor code.' },
+    { id: 'identities', tech: 1, keys: ['whole square', 'a+b', 'a-b', 'a + b', 'a - b', 'a plus b', 'a minus b', 'algebraic identity', 'algebraic identities', 'identities', 'whole cube'],
+      a: '<b>Algebraic identities</b> (Class 8–9):<br><code>(a + b)² = a² + 2ab + b²</code><br><code>(a − b)² = a² − 2ab + b²</code><br><code>a² − b² = (a + b)(a − b)</code><br><code>(a + b)³ = a³ + 3a²b + 3ab² + b³</code><br>Example: 102² = (100 + 2)² = 10000 + 400 + 4 = <b>10404</b>.' },
     { id: 'newton', tech: 1, keys: ['newton', 'f=ma', 'f = ma', 'force'],
       a: '<b>Newton’s second law:</b> <code>F = m × a</code>. A bigger force gives more acceleration, and a heavier object needs more force for the same acceleration.' },
     { id: 'thanks', keys: ['thank', 'thanks', 'thank you', 'ok', 'great', 'nice', 'super', 'awesome'],
@@ -122,9 +124,46 @@
   let started = false, busy = false, lastViaVoice = false;
   const history = [];
 
+  /* ---------- Live AI status (shown in the header) ---------- */
+  let aiState = 'checking';
+  function setStatus(state, label) {
+    aiState = state;
+    mode.className = state === 'on' ? 'ai' : state === 'off' ? 'off' : 'checking';
+    mode.innerHTML = '<i></i>' + label;
+    mode.title = label;
+  }
+  // Turns a failed AI request into a plain reason the visitor (and Hari) can understand
+  function reasonFor(err, status, msg) {
+    if (err && err.name === 'AbortError') return 'the AI took too long to reply';
+    if (err && err.name === 'TypeError') return 'couldn’t connect to the AI server';
+    if (status === 403) return 'this website isn’t on the AI server’s allowed list';
+    if (status === 429) return msg && /quota|exhausted|rate/i.test(msg) ? 'the Gemini free quota is used up for now' : 'too many questions, please wait a minute';
+    if (status === 500 && /not configured/i.test(msg || '')) return 'the Gemini API key isn’t set up on the server';
+    if (msg && /api key|API_KEY|permission|unauthori/i.test(msg)) return 'the Gemini API key was rejected';
+    if (msg && /quota|exhausted/i.test(msg)) return 'the Gemini free quota is used up for now';
+    if (msg && /model/i.test(msg)) return 'the Gemini model name isn’t available';
+    return msg ? 'AI server error: ' + String(msg).slice(0, 90) : 'AI server error' + (status ? ' (' + status + ')' : '');
+  }
+  async function checkAI() {
+    if (!CONFIG.aiEndpoint) { setStatus('off', 'Quick answers only'); return; }
+    setStatus('checking', 'Checking live AI…');
+    try {
+      const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 7000);
+      const res = await fetch(CONFIG.aiEndpoint, { method: 'GET', signal: ctrl.signal });
+      clearTimeout(to);
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok || !d.ok) setStatus('off', 'Live AI offline · quick answers only');
+      else if (d.ai_key_set === false) { setStatus('off', 'Live AI offline · key not set'); console.warn('[PixelBot] Worker is up but GEMINI_API_KEY is not set.'); }
+      else setStatus('on', 'Live AI on · voice ready');
+    } catch (e) {
+      setStatus('off', 'Live AI offline · quick answers only');
+      console.warn('[PixelBot] AI health check failed:', e);
+    }
+  }
+
   function open() {
     bot.classList.add('open'); fab.setAttribute('aria-expanded', true);
-    if (!started) { started = true; greet(); }
+    if (!started) { started = true; greet(); checkAI(); }
     setTimeout(() => input.focus(), 150);
   }
   function close() { bot.classList.remove('open'); fab.setAttribute('aria-expanded', false); stopSpeaking(); }
@@ -173,8 +212,9 @@
       speak(m.textContent);
       return;
     }
-    if (!CONFIG.aiEndpoint) return fallback();
+    if (!CONFIG.aiEndpoint) return fallback('live AI is turned off');
     busy = true; const t = typing();
+    let status = 0;
     try {
       const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), CONFIG.aiTimeoutMs);
       const res = await fetch(CONFIG.aiEndpoint, {
@@ -182,19 +222,25 @@
         body: JSON.stringify({ messages: history.slice(-CONFIG.maxHistory) }), signal: ctrl.signal
       });
       clearTimeout(to);
+      status = res.status;
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.reply) throw new Error(data.error || res.status);
+      if (!res.ok || !data.reply) { const e = new Error(data.error || 'HTTP ' + res.status); e.name = 'ServerError'; throw e; }
       t.remove();
       const m = add('bot', fmt(data.reply), '<span class="src">Answered by live AI. Double-check important facts.</span>');
       history.push({ role: 'model', text: data.reply });
-      mode.innerHTML = '<i></i>Live AI connected'; mode.classList.add('ai');
+      setStatus('on', 'Live AI on · voice ready');
       speak(data.reply);
     } catch (err) {
-      t.remove(); fallback();
+      t.remove();
+      const why = reasonFor(err, status, err && err.name === 'ServerError' ? err.message : '');
+      console.warn('[PixelBot] Live AI failed:', status, err);
+      setStatus('off', 'Live AI offline · quick answers only');
+      fallback(why);
     } finally { busy = false; }
   }
-  function fallback() {
-    const m = add('bot', `I don’t have an answer saved for that yet, and live AI isn’t reachable right now. Hari can help directly: <a href="${WA}?text=${encodeURIComponent('Hello Hari, I have a question: ' + (history.at(-1)?.text || ''))}" target="_blank" rel="noopener">ask on WhatsApp</a>.`);
+  function fallback(why) {
+    const m = add('bot', `I don’t have an answer saved for that yet, and live AI is offline right now. Hari can help directly: <a href="${WA}?text=${encodeURIComponent('Hello Hari, I have a question: ' + (history.at(-1)?.text || ''))}" target="_blank" rel="noopener">ask on WhatsApp</a>.`,
+      why ? `<span class="src">Live AI offline: ${why}.</span>` : '');
     history.push({ role: 'model', text: m.textContent });
     speak('I don’t have an answer saved for that yet. You can ask Hari directly on WhatsApp.');
   }

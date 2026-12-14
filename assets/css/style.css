@@ -449,7 +449,10 @@ dialog.sheet .qr-img{width:210px;height:210px;margin:1.1rem auto;background:#fff
 .bot-head b{font:750 1.1rem var(--f-display);display:block}
 .bot-head small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:.4rem;color:#9FB2CC;font-size:.8rem}
 .bot-head small i{width:7px;height:7px;border-radius:50%;background:#4ADE80}
-.bot-head small.ai i{background:#7FD3FF}
+.bot-head small.ai i{background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+.bot-head small.off i{background:#F59E0B}
+.bot-head small.off{color:#F7C77E}
+.bot-head small.checking i{background:#9FB2CC;animation:blink 1s infinite}
 .bot-tools{display:flex;gap:.3rem}
 .bot-tools button{width:36px;height:36px;border-radius:10px;border:1px solid #2B436E;background:#13274A;color:#DCE6F2;cursor:pointer;display:grid;place-items:center}
 .bot-tools button svg{width:18px;height:18px}

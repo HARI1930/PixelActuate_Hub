@@ -59,6 +59,23 @@ function cors(origin, env) {
   };
 }
 
+// Open https://<your-worker>.workers.dev/?test=1 in a browser to check Gemini end to end.
+async function testGemini(env, model) {
+  if (!env.GEMINI_API_KEY) return { gemini: 'error', problem: 'GEMINI_API_KEY secret is not set. Run: npx wrangler secret put GEMINI_API_KEY', model };
+  try {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with just: OK' }] }], generationConfig: { maxOutputTokens: 20 } })
+    });
+    const d = await r.json();
+    if (!r.ok) return { gemini: 'error', http_status: r.status, problem: d?.error?.message || 'unknown', model };
+    return { gemini: 'working', model, sample: (d.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim() };
+  } catch (e) {
+    return { gemini: 'error', problem: 'Could not reach Gemini: ' + e.message, model };
+  }
+}
+
 function json(body, status, headers) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...headers } });
 }
@@ -69,7 +86,12 @@ export default {
     const headers = cors(origin, env);
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
-    if (request.method === 'GET') return json({ ok: true, service: 'pixelbot' }, 200, headers);
+    const model = env.GEMINI_MODEL || 'gemini-flash-latest';
+    if (request.method === 'GET') {
+      const url = new URL(request.url);
+      if (url.searchParams.get('test') === '1') return json(await testGemini(env, model), 200, headers);
+      return json({ ok: true, service: 'pixelbot', ai_key_set: !!env.GEMINI_API_KEY, model }, 200, headers);
+    }
     if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405, headers);
 
     if (headers['Access-Control-Allow-Origin'] !== origin) return json({ error: 'Origin not allowed' }, 403, headers);
@@ -87,7 +109,6 @@ export default {
     // Gemini expects the conversation to start with a user turn
     while (contents.length && contents[0].role !== 'user') contents.shift();
 
-    const model = env.GEMINI_MODEL || 'gemini-flash-latest';
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
 
     try {
@@ -101,7 +122,7 @@ export default {
         })
       });
       const data = await r.json();
-      if (!r.ok) return json({ error: data?.error?.message || 'AI error' }, 502, headers);
+      if (!r.ok) return json({ error: data?.error?.message || 'AI error', gemini_status: r.status }, r.status === 429 ? 429 : 502, headers);
       const reply = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
       if (!reply) return json({ error: 'Empty reply' }, 502, headers);
       return json({ reply }, 200, headers);
