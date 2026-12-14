@@ -103,13 +103,13 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 [data-theme="dark"] .theme-btn .moon{display:block}
 .menu-toggle{display:none}
 @media (max-width:1080px){
-  .nav{position:fixed;left:0;right:0;top:var(--head-h);flex-direction:column;background:var(--surface);border-bottom:1px solid var(--line);padding:.75rem 1.25rem 1.25rem;box-shadow:var(--shadow-lg);display:none}
+  .nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--line);padding:.75rem 1.25rem 1.25rem;box-shadow:var(--shadow-lg);display:none}
   .nav.open{display:flex}
   .nav a{padding:.85rem .75rem;font-size:1.06rem}
   .menu-toggle{display:inline-flex}
   .head-cta{display:none}
 }
-@media (max-width:420px){.brand small{display:none}.head-in{gap:.5rem}}
+@media (max-width:520px){.brand small{display:none}.head-in{gap:.4rem}.brand{gap:.55rem}.brand img{width:38px;height:38px}.brand b{font-size:1.06rem}.icon-btn{width:38px;height:38px;border-radius:10px}.brand span{min-width:0;overflow:hidden}.brand b{overflow:hidden;text-overflow:ellipsis}}
 
 /* ---------- Formula orbit (site-wide, perimeter) ---------- */
 .orbit{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
@@ -127,7 +127,14 @@ kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;paddi
 .f-card .use{font-size:.86rem;color:var(--muted);margin:0}
 .f-card .x{position:absolute;right:.5rem;top:.5rem;border:none;background:none;color:var(--muted);font-size:1.3rem;cursor:pointer;width:32px;height:32px}
 @keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
-@media (max-width:1180px),(hover:none){.orbit,#orbitToggle{display:none}}
+@media (max-width:1180px),(hover:none){.orbit{display:none}}
+.ticker{display:none;align-items:center;height:42px;overflow:hidden;border-top:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.ticker-track{display:flex;gap:.5rem;width:max-content;padding-left:.5rem;animation:tick 60s linear infinite}
+.ticker.paused .ticker-track,.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker .f-pill{position:static;transform:none;flex:none;font-size:.78rem;padding:.42rem .7rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (max-width:1180px),(hover:none){.ticker{display:flex}.ticker.off{display:none}html{scroll-padding-top:calc(var(--head-h) + 58px)}}
+@media (prefers-reduced-motion:reduce){.ticker{overflow-x:auto}.ticker-track{animation:none}}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;background-color:var(--bg);background-image:linear-gradient(var(--bg-grid) 1px,transparent 1px),linear-gradient(90deg,var(--bg-grid) 1px,transparent 1px);background-size:30px 30px;border-bottom:1px solid var(--line);overflow:hidden}
@@ -414,6 +421,7 @@ details.faq p{margin:0;padding:0 0 1.3rem}
 .foot a:hover,.foot .linkish:hover{color:#fff;text-decoration:underline}
 .foot .brand{color:#fff}
 .foot .brand small{color:#8FA2BD}
+.copyright{margin:1.25rem 0 0;padding-top:1.25rem;border-top:1px solid #1F3256;text-align:center;font-size:.9rem;color:#C9D6E6;font-weight:600}
 .foot-base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:3rem;padding-top:1.5rem;border-top:1px solid #1F3256;font-size:.86rem}
 @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}

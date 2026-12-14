@@ -54,7 +54,7 @@
     }
     holding = false; crate.y = 146; setClaws();
     const cx = crate.x + 11;
-    if (cx >= 248 && cx <= 324) { delivered++; crate.x = 100 + Math.random() * 50; armStatus('good', `Delivered! Crates delivered: <b>${delivered}</b>. A new crate is waiting.`); }
+    if (cx >= 192 && cx <= 268) { delivered++; crate.x = 100 + Math.random() * 50; armStatus('good', `Delivered! Crates delivered: <b>${delivered}</b>. A new crate is waiting.`); }
     else armStatus();
   }
   gripBtn.addEventListener('click', toggleGrip);

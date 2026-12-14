@@ -90,6 +90,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
   </div>
+  <div class="ticker" id="ticker" aria-label="Formulas. Tap one to learn what it means."><div class="ticker-track" id="tickerTrack"></div></div>
 </header>
 
 <main id="main">
@@ -325,7 +326,7 @@
           <tr data-t="phy c67"><td>6–7</td><td><span class="subj phy">Physics</span><span class="ch">Electricity and circuits</span></td><td>Breadboard LED switching, open and closed circuits, series and parallel current tests</td></tr>
           <tr data-t="mat c67"><td>6–7</td><td><span class="subj mat">Maths</span><span class="ch">Angles and mensuration</span></td><td>Programming exact 0°–180° servo angles and tracing perimeter paths</td></tr>
           <tr data-t="phy c8"><td>8</td><td><span class="subj phy">Physics</span><span class="ch">Sound and echo</span></td><td>An HC-SR04 ultrasonic rangefinder that measures distance from the speed of sound: <span class="fx">d = v × t ÷ 2</span></td></tr>
-          <tr data-t="mat c8"><td>8</td><td><span class="subj mat">Maths</span><span class="ch">Linear equations and ratios</span></td><td>Mapping sensor readings (0–1023) to real distances and trigger thresholds</td></tr>
+          <tr data-t="mat c8"><td>8</td><td><span class="subj mat">Maths</span><span class="ch">Linear equations and ratios</span></td><td>Converting echo time into centimetres and setting the gate’s trigger distance</td></tr>
           <tr data-t="phy c910"><td>9–10</td><td><span class="subj phy">Physics</span><span class="ch">Ohm’s law and electromagnetism</span></td><td>Choosing safe resistor values with <span class="fx">V = I × R</span> and controlling motor speed with PWM</td></tr>
           <tr data-t="mat c910"><td>9–10</td><td><span class="subj mat">Maths</span><span class="ch">Trigonometry and coordinate geometry</span></td><td>Two-link robot arm kinematics and projectile range calculations</td></tr>
         </tbody>
@@ -368,8 +369,8 @@
       <div class="device"><div class="device-body">
         <svg viewBox="0 0 340 190" aria-label="Robot arm simulation">
           <rect x="0" y="168" width="340" height="22" fill="#14264A"/>
-          <rect x="248" y="160" width="76" height="8" rx="2" fill="#E2711D"/>
-          <text x="286" y="152" fill="#F7B267" font-size="11" text-anchor="middle" font-family="Figtree, sans-serif">Drop zone</text>
+          <rect x="192" y="160" width="76" height="8" rx="2" fill="#E2711D"/>
+          <text x="230" y="152" fill="#F7B267" font-size="11" text-anchor="middle" font-family="Figtree, sans-serif">Drop zone</text>
           <rect x="40" y="146" width="44" height="22" rx="4" fill="#24375A" stroke="#7FB8F0"/>
           <rect id="crate" x="120" y="146" width="22" height="22" rx="3" fill="#2FBF84" stroke="#fff" stroke-width="1.5"/>
           <line id="link1" x1="62" y1="146" x2="100" y2="80" stroke="#DCE6F2" stroke-width="10" stroke-linecap="round"/>
@@ -677,7 +678,8 @@
       <div><h4>Company</h4><ul><li><a href="#founder">Founder</a></li><li><a href="https://hari1930.github.io/" target="_blank" rel="noopener">Hari’s profile</a></li><li><a href="#faq">FAQ</a></li><li><button class="linkish" type="button" id="qrOpen">QR code to share</button></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="https://wa.me/919391362323" target="_blank" rel="noopener">WhatsApp +91 93913 62323</a></li><li><a href="mailto:pixelactuate.edtech@gmail.com">pixelactuate.edtech@gmail.com</a></li><li><a href="https://www.linkedin.com/in/pixelvtziqeo/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
     </div>
-    <div class="foot-base"><span>© <span id="yr">2026</span> PixelActuate Hub. Designed and built by Hari Pavan P.</span><span class="kbd-hint">Shortcuts: <kbd>/</kbd> PixelBot · <kbd>T</kbd> theme · <kbd>F</kbd> formulas</span></div>
+    <div class="foot-base"><span>Designed and built by Hari Pavan P · Hyderabad, India</span><span class="kbd-hint">Shortcuts: <kbd>/</kbd> PixelBot · <kbd>T</kbd> theme · <kbd>F</kbd> formulas</span></div>
+    <p class="copyright">© 2026–2027 PixelActuate Hub. All rights reserved.</p>
   </div>
 </footer>
 

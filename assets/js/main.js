@@ -64,7 +64,7 @@
     { eq: 'x = (−b ± √Δ) ÷ 2a', c: 'mat', name: 'Quadratic formula', text: 'Solves ax² + bx + c = 0, where Δ = b² − 4ac.', use: 'Class 10 quadratics; when a projectile lands.' }
   ];
   const orbit = $('#orbit'), card = $('#fCard'), orbitBtn = $('#orbitToggle');
-  let orbitOn = store.get('pa-orbit') !== 'off' && !reduceMotion;
+  let orbitOn = store.get('pa-orbit') !== 'off';
   const pills = FORMULAS.map((f, i) => {
     const el = document.createElement('button');
     el.type = 'button'; el.className = 'f-pill ' + f.c; el.textContent = f.eq;
@@ -76,10 +76,26 @@
     el.addEventListener('click', () => openCard(i, el));
     return o;
   });
+  // Mobile/tablet: a scrolling formula ticker under the header (same formulas, tap to learn)
+  const ticker = $('#ticker'), track = $('#tickerTrack');
+  [0, 1].forEach(copy => FORMULAS.forEach((f, i) => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'f-pill ' + f.c; el.textContent = f.eq;
+    if (copy) { el.tabIndex = -1; el.setAttribute('aria-hidden', 'true'); } else el.setAttribute('aria-label', f.name + ': ' + f.eq);
+    el.addEventListener('click', () => openCard(i, el));
+    track.appendChild(el);
+  }));
+  // Pause while a finger is on the ticker so pills are easy to tap; resume shortly after if nothing opened
+  let tickT;
+  ticker.addEventListener('pointerdown', () => { ticker.classList.add('paused'); clearTimeout(tickT); });
+  ticker.addEventListener('pointerup', () => { tickT = setTimeout(() => { if (!card.classList.contains('open')) ticker.classList.remove('paused'); }, 1500); });
   function openCard(i, el) {
     const f = FORMULAS[i];
     pills.forEach(p => { p.el.classList.remove('hot'); p.paused = false; });
-    pills[i].paused = true; el.classList.add('hot');
+    track.querySelectorAll('.hot').forEach(x => x.classList.remove('hot'));
+    ticker.classList.add('paused');
+    if (el.closest('.orbit')) pills[i].paused = true;
+    el.classList.add('hot');
     $('#fEq').textContent = f.eq; $('#fTitle').textContent = f.name; $('#fText').textContent = f.text; $('#fUse').textContent = 'In class: ' + f.use;
     card.dataset.i = i; card.classList.add('open');
     const r = el.getBoundingClientRect(), cw = 290, ch = card.offsetHeight;
@@ -87,7 +103,11 @@
     let y = r.top > innerHeight / 2 ? r.top - ch - 12 : r.bottom + 12;
     card.style.left = x + 'px'; card.style.top = Math.max(80, Math.min(innerHeight - ch - 16, y)) + 'px';
   }
-  function closeCard() { card.classList.remove('open'); pills.forEach(p => { p.el.classList.remove('hot'); p.paused = false; }); }
+  function closeCard() {
+    card.classList.remove('open'); ticker.classList.remove('paused');
+    pills.forEach(p => { p.el.classList.remove('hot'); p.paused = false; });
+    track.querySelectorAll('.hot').forEach(x => x.classList.remove('hot'));
+  }
   card.querySelector('[data-close]').addEventListener('click', closeCard);
   document.addEventListener('click', e => { if (card.classList.contains('open') && !card.contains(e.target) && !e.target.classList.contains('f-pill')) closeCard(); });
 
@@ -112,12 +132,12 @@
   const orbitMQ = matchMedia('(max-width:1180px),(hover:none)');
   function loop() { if (!orbitMQ.matches) placePills(); raf = requestAnimationFrame(loop); }
   function setOrbit(on, save) {
-    orbitOn = on; orbit.classList.toggle('off', !on); orbitBtn.setAttribute('aria-pressed', on);
-    cancelAnimationFrame(raf); if (on) loop(); else closeCard();
+    orbitOn = on; orbit.classList.toggle('off', !on); ticker.classList.toggle('off', !on); orbitBtn.setAttribute('aria-pressed', on);
+    cancelAnimationFrame(raf); if (on && !reduceMotion) loop(); else if (!on) closeCard();
     if (save) { store.set('pa-orbit', on ? 'on' : 'off'); PA.toast(on ? 'Floating formulas on' : 'Floating formulas off'); }
   }
   orbitBtn.addEventListener('click', () => setOrbit(!orbitOn, true));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (orbitOn) loop(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else if (orbitOn && !reduceMotion) loop(); });
   setOrbit(orbitOn);
   PA.toggleOrbit = () => orbitBtn.click();
 
@@ -239,7 +259,6 @@
 
   /* ---------- QR + footer year ---------- */
   $('#qrOpen').addEventListener('click', () => $('#qrDlg').showModal());
-  $('#yr').textContent = new Date().getFullYear();
 
   /* ---------- Keyboard shortcuts ---------- */
   document.addEventListener('keydown', e => {
