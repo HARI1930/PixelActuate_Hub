@@ -28,7 +28,7 @@ nobody can copy it from GitHub Pages.
 
 | Setting | Where | Default |
 |---|---|---|
-| `GEMINI_MODEL` | `wrangler.toml` | `gemini-flash-latest` (switch to any model your key supports) |
+| `GEMINI_MODEL` | `wrangler.toml` | `gemini-3.5-flash-lite`. If it stops working, the Worker tries 3.1 Flash-Lite, 2.5 Flash-Lite and 3.8 Flash automatically |
 | `ALLOWED_ORIGINS` | `wrangler.toml` | your GitHub Pages site and localhost |
 | Rate limit | `worker.js`, `rateLimited()` | 20 questions per minute per visitor |
 | PixelBot's personality and facts | `worker.js`, `SYSTEM_PROMPT` | Class 6–10 tutor plus PixelActuate Hub facts |

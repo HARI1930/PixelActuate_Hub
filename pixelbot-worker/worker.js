@@ -8,9 +8,31 @@
  * appears in the website's code. Set it with:  npx wrangler secret put GEMINI_API_KEY
  *
  * Optional variables (wrangler.toml [vars]):
- *   GEMINI_MODEL      model name, default "gemini-flash-latest"
+ *   GEMINI_MODEL      model name, default "gemini-3.5-flash-lite" (falls back to other Flash-Lite models)
  *   ALLOWED_ORIGINS   comma-separated list of sites allowed to call this Worker
  */
+
+// Tried in order. If Google retires one, the next is used automatically.
+const FALLBACK_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-2.5-flash-lite', 'gemini-3.8-flash'];
+const modelList = env => [...new Set([env.GEMINI_MODEL, ...FALLBACK_MODELS].filter(Boolean))];
+const isModelError = (status, msg) => status === 404 || /model|not found|not supported/i.test(msg || '');
+
+// One Gemini call, trying each model until one works
+async function callGemini(env, body) {
+  let last = { ok: false, status: 0, message: 'No model tried' };
+  for (const model of modelList(env)) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+      body: JSON.stringify(body)
+    });
+    const data = await r.json().catch(() => ({}));
+    if (r.ok) return { ok: true, model, text: (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim() };
+    last = { ok: false, status: r.status, message: data?.error?.message || 'AI error', model };
+    if (!isModelError(r.status, last.message)) break; // key or quota problem: other models won't help
+  }
+  return last;
+}
 
 const DEFAULT_ORIGINS = [
   'https://hari1930.github.io',
@@ -63,16 +85,12 @@ function cors(origin, env) {
 async function testGemini(env, model) {
   if (!env.GEMINI_API_KEY) return { gemini: 'error', problem: 'GEMINI_API_KEY secret is not set. Run: npx wrangler secret put GEMINI_API_KEY', model };
   try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with just: OK' }] }], generationConfig: { maxOutputTokens: 20 } })
-    });
-    const d = await r.json();
-    if (!r.ok) return { gemini: 'error', http_status: r.status, problem: d?.error?.message || 'unknown', model };
-    return { gemini: 'working', model, sample: (d.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim() };
+    const t0 = Date.now();
+    const r = await callGemini(env, { contents: [{ role: 'user', parts: [{ text: 'Reply with just: OK' }] }], generationConfig: { maxOutputTokens: 20 } });
+    if (!r.ok) return { gemini: 'error', http_status: r.status, problem: r.message, models_tried: modelList(env) };
+    return { gemini: 'working', model: r.model, sample: r.text, ms: Date.now() - t0 };
   } catch (e) {
-    return { gemini: 'error', problem: 'Could not reach Gemini: ' + e.message, model };
+    return { gemini: 'error', problem: 'Could not reach Gemini: ' + e.message };
   }
 }
 
@@ -86,7 +104,7 @@ export default {
     const headers = cors(origin, env);
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
-    const model = env.GEMINI_MODEL || 'gemini-flash-latest';
+    const model = modelList(env)[0];
     if (request.method === 'GET') {
       const url = new URL(request.url);
       if (url.searchParams.get('test') === '1') return json(await testGemini(env, model), 200, headers);
@@ -109,23 +127,15 @@ export default {
     // Gemini expects the conversation to start with a user turn
     while (contents.length && contents[0].role !== 'user') contents.shift();
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-
     try {
-      const r = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-        body: JSON.stringify({
-          system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
-          contents,
-          generationConfig: { temperature: 0.5, maxOutputTokens: 700 }
-        })
+      const r = await callGemini(env, {
+        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents,
+        generationConfig: { temperature: 0.5, maxOutputTokens: 700 }
       });
-      const data = await r.json();
-      if (!r.ok) return json({ error: data?.error?.message || 'AI error', gemini_status: r.status }, r.status === 429 ? 429 : 502, headers);
-      const reply = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
-      if (!reply) return json({ error: 'Empty reply' }, 502, headers);
-      return json({ reply }, 200, headers);
+      if (!r.ok) return json({ error: r.message, gemini_status: r.status, model: r.model }, r.status === 429 ? 429 : 502, headers);
+      if (!r.text) return json({ error: 'Empty reply' }, 502, headers);
+      return json({ reply: r.text, model: r.model }, 200, headers);
     } catch (e) {
       return json({ error: 'AI unreachable' }, 502, headers);
     }

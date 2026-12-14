@@ -3,7 +3,7 @@ main = "worker.js"
 compatibility_date = "2025-01-01"
 
 [vars]
-GEMINI_MODEL = "gemini-flash-latest"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 ALLOWED_ORIGINS = "https://hari1930.github.io,http://localhost:8000,http://127.0.0.1:5500"
 
 # The API key is a secret. Never put it in this file:

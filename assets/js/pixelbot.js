@@ -9,7 +9,7 @@
   const CONFIG = {
     // Deploy pixelbot-worker/worker.js, then put its URL here. Leave '' to turn live AI off.
     aiEndpoint: 'https://pixelbot.haripavanpuvvula1019.workers.dev',
-    aiTimeoutMs: 20000,
+    aiTimeoutMs: 30000,
     whatsapp: 'https://wa.me/919391362323',
     maxHistory: 10
   };
@@ -45,6 +45,8 @@
       a: 'We’re based in <b>Hyderabad, Telangana</b>. School bootcamps happen on your campus, and we also run online classes for students across India.' },
     { id: 'founder', keys: ['who teaches', 'teacher', 'trainer', 'mentor', 'founder', 'hari', 'pavan', 'who is', 'qualification', 'experience of teacher', 'bosch'],
       a: 'Classes are led by <b>Hari Pavan P</b>, an ADAS and embedded-systems developer at Bosch with 4+ years in firmware, edge AI and robotics. He won the FIT.Fest 2025 Robotics Hackathon. <a href="https://hari1930.github.io/" target="_blank" rel="noopener">See his full profile</a>.' },
+    { id: 'quality', keys: ['good class', 'good classes', 'is it good', 'is this good', 'worth', 'quality', 'review', 'reviews', 'why should', 'why choose', 'better than', 'best class'],
+      a: 'Here’s what makes our classes different: small batches of 12–16, every student wires and codes real hardware, every build is tied to a syllabus chapter, and the mentor is a working Bosch embedded engineer. The best way to judge is to see it: try the <a href="#labs">live labs</a>, or <a href="#contact">book a free demo</a>.' },
     { id: 'cert', keys: ['certificate', 'certification', 'certified'],
       a: 'Yes! Every graduate receives a certificate co-signed by the school principal and our founder, with the school seal. <a href="#certificate">Preview one here</a>.' },
     { id: 'syllabus', keys: ['syllabus', 'cbse', 'icse', 'ncert', 'state board', 'curriculum', 'exam', 'board exam', 'marks'],
