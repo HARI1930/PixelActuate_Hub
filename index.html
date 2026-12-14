@@ -1,1390 +1,719 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PixelActuate Hub | Robotics, Automation, Physics & Math Lab (Class 6–10)</title>
-  <meta name="description" content="PixelActuate Hub — Concepts in Motion. Precision-engineered Robotics, Industrial Automation, Physics & Math mentorship for Class 6–10 students in Hyderabad." />
-  <meta name="keywords" content="PixelActuate Hub, Year-End Young Innovators Robotics Bootcamp, Hari Pavan P, School robotics Hyderabad, Physics Math tuition Class 6 to 10, Arduino Automation, NCERT STEM" />
-  <meta name="author" content="Hari Pavan P" />
-  <meta name="robots" content="index, follow" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>PixelActuate Hub | Robotics, Physics &amp; Maths for Class 6–10 · Hyderabad</title>
+<meta name="description" content="Hands-on robotics bootcamps inside your school, plus weekend and online Physics, Maths and Robotics classes for Class 6–10. Taught by a Bosch ADAS engineer. All kits provided. Hyderabad." />
+<meta name="keywords" content="robotics classes Hyderabad, school robotics bootcamp, Arduino for kids, Class 6 to 10 physics tuition, maths tuition Hyderabad, STEM workshop schools, PixelActuate Hub, Hari Pavan P" />
+<meta name="author" content="Hari Pavan P" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://hari1930.github.io/PixelActuate_Hub/" />
+<meta name="theme-color" content="#F5F7FB" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0A1324" media="(prefers-color-scheme: dark)" />
+<link rel="icon" type="image/png" href="assets/img/favicon.png" />
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
 
-  <meta property="og:title" content="PixelActuate Hub | Concepts in Motion — Robotics & Automation Lab" />
-  <meta property="og:description" content="Precision-engineered STEM, Robotics & Industrial Automation training for Class 6–10 students. Zero school lab setup cost." />
-  <meta property="og:image" content="https://hari1930.github.io/PixelActuate_Hub/logo.jpg" />
-  <meta property="og:url" content="https://hari1930.github.io/PixelActuate_Hub/" />
-  <meta property="og:type" content="website" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="PixelActuate Hub" />
+<meta property="og:url" content="https://hari1930.github.io/PixelActuate_Hub/" />
+<meta property="og:title" content="PixelActuate Hub — Concepts in Motion" />
+<meta property="og:description" content="Robotics, automation, Physics and Maths for Class 6–10, taught with real sensors and microcontrollers. No hardware cost to schools." />
+<meta property="og:image" content="https://hari1930.github.io/PixelActuate_Hub/assets/img/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 
-  <style>
-    :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --navy: #0f172a;
-      --slate: #334155;
-      --muted: #64748b;
-      --amber: #f59e0b;
-      --amber-dark: #d97706;
-      --amber-bg: #fef3c7;
-      --blue: #0284c7;
-      --blue-bg: #e0f2fe;
-      --green: #16a34a;
-      --red: #dc2626;
-      --border: #cbd5e1;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --mono: 'Consolas', 'Courier New', monospace;
-    }
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/css/style.css" />
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--navy); line-height: 1.6; overflow-x: hidden; }
+<!-- Apply the saved theme before first paint (no flash) -->
+<script>
+  (function(){try{var t=localStorage.getItem('pa-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
 
-    /* PERIMETER SOLAR-SYSTEM ORBITING FORMULAS */
-    #orbitLayer {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .orbit-pill {
-      position: absolute;
-      pointer-events: auto;
-      font-family: var(--mono);
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 0.22rem 0.55rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px solid rgba(2, 132, 199, 0.45);
-      color: #0369a1;
-      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.14);
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-    .orbit-pill.phys { border-color: rgba(217, 119, 6, 0.5); color: #b45309; }
-    .orbit-pill.robo { border-color: rgba(22, 163, 74, 0.5); color: #15803d; }
-    .orbit-pill:hover, .orbit-pill.glow {
-      transform: scale(1.26) !important;
-      background: #0f172a;
-      color: #38bdf8;
-      border-color: #f59e0b;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.75), 0 0 30px rgba(56, 189, 248, 0.55);
-      z-index: 99;
-    }
-
-    .app-wrap { position: relative; z-index: 2; }
-
-    /* TOP BAR */
-    header.topbar {
-      position: sticky; top: 0; z-index: 120;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(10px);
-      border-bottom: 2px solid var(--amber);
-      padding: 0.65rem 1rem;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
-    }
-    .topbar-inner {
-      max-width: 1200px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
-    }
-    .left-cluster { display: flex; align-items: center; gap: 0.65rem; }
-    .menu-btn {
-      background: var(--navy); color: #fff; border: none;
-      width: 40px; height: 40px; border-radius: 10px; font-size: 1.25rem;
-      cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
-    .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--navy); }
-    .brand img { width: 40px; height: 40px; object-fit: contain; }
-    .brand-title strong { display: block; font-size: 1.04rem; line-height: 1.1; font-weight: 800; }
-    .brand-title span { font-size: 0.68rem; font-family: var(--mono); color: var(--amber-dark); font-weight: 700; text-transform: uppercase; }
-
-    .desktop-nav { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
-    .nav-pill {
-      background: #f8fafc; color: var(--slate); border: 1px solid var(--border);
-      padding: 0.4rem 0.78rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; transition: 0.2s;
-    }
-    .nav-pill:hover { border-color: var(--blue); color: var(--blue); }
-    .nav-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .qr-trigger {
-      background: var(--amber-bg); color: #92400e; border: 1px solid var(--amber);
-      padding: 0.4rem 0.75rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
-      cursor: pointer; font-family: var(--mono);
-    }
-
-    /* LEFT SLIDE-OUT ENGINEERING DASHBOARD */
-    .drawer-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-      z-index: 200; display: none;
-    }
-    .drawer {
-      position: fixed; top: 0; left: -290px; width: 280px; height: 100%;
-      background: var(--navy); color: #fff; z-index: 210;
-      padding: 1.25rem; transition: left 0.25s ease;
-      display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .drawer.open { left: 0; }
-    .drawer-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #334155; padding-bottom: 0.85rem; margin-bottom: 1rem; }
-    .drawer-links { display: flex; flex-direction: column; gap: 0.45rem; }
-    .drawer-btn {
-      background: #1e293b; color: #e2e8f0; border: 1px solid #334155;
-      padding: 0.7rem 0.95rem; border-radius: 10px; text-align: left;
-      font-size: 0.92rem; font-weight: 600; cursor: pointer;
-    }
-    .drawer-btn.active { background: var(--amber); color: var(--navy); border-color: var(--amber); font-weight: 800; }
-
-    /* PAGES */
-    .container { max-width: 1160px; margin: 0 auto; padding: 1.5rem 1.15rem 2.5rem; }
-    .page-section { display: none; animation: fadeIn 0.25s ease; }
-    .page-section.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* HERO */
-    .hero {
-      background: var(--surface); border: 1px solid var(--border);
-      border-top: 5px solid var(--amber); border-radius: 18px;
-      padding: 2rem 1.75rem; box-shadow: var(--shadow);
-      display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 1.75rem; align-items: center;
-      margin-bottom: 1.75rem;
-    }
-    .tag-live {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      background: #dcfce7; color: #15803d; font-family: var(--mono);
-      font-size: 0.78rem; font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 999px; margin-bottom: 0.8rem;
-    }
-    .hero h1 { font-size: 2.08rem; line-height: 1.22; margin-bottom: 0.75rem; color: var(--navy); font-weight: 800; }
-    .hero h1 span { color: var(--blue); }
-    .tagline-box {
-      background: var(--amber-bg); border-left: 4px solid var(--amber);
-      padding: 0.65rem 0.95rem; border-radius: 6px; font-weight: 600;
-      color: #92400e; font-size: 0.94rem; margin-bottom: 0.95rem;
-    }
-    .hero p { color: var(--slate); font-size: 0.98rem; margin-bottom: 1.25rem; font-weight: 400; }
-    .cta-group { display: flex; flex-wrap: wrap; gap: 0.65rem; }
-    .btn-primary {
-      background: var(--navy); color: #fff; font-weight: 700;
-      padding: 0.72rem 1.2rem; border-radius: 10px; border: none; cursor: pointer;
-      text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.4rem;
-    }
-    .btn-wa {
-      background: var(--green); color: #fff; font-weight: 700;
-      padding: 0.72rem 1.2rem; border-radius: 10px; text-decoration: none;
-      font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.4rem;
-    }
-
-    .logo-showcase {
-      text-align: center; background: #ffffff; border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.25rem;
-    }
-    .logo-showcase img { width: 170px; height: auto; object-fit: contain; display: block; margin: 0 auto 0.85rem; }
-
-    /* AUTOMATED CONVEYOR BELT HEADER BANNER */
-    .automation-strip {
-      background: var(--navy); color: #fff; border-radius: 14px;
-      padding: 1rem 1.25rem; margin-bottom: 1.75rem;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
-      border-bottom: 4px solid var(--amber);
-    }
-    .belt-track {
-      flex: 1; min-width: 240px; height: 34px; background: #1e293b;
-      border-radius: 999px; border: 2px dashed var(--amber); position: relative; overflow: hidden;
-      display: flex; align-items: center;
-    }
-    .belt-pkg {
-      position: absolute; background: var(--amber); color: var(--navy);
-      font-family: var(--mono); font-size: 0.72rem; font-weight: 800;
-      padding: 0.15rem 0.55rem; border-radius: 5px;
-      animation: moveBelt 6s linear infinite;
-    }
-    @keyframes moveBelt { 0% { left: -25%; } 100% { left: 105%; } }
-
-    /* CARDS & GRIDS */
-    .sec-title { margin-bottom: 1.1rem; border-left: 5px solid var(--blue); padding-left: 0.85rem; }
-    .sec-title h2 { font-size: 1.42rem; color: var(--navy); font-weight: 800; }
-    .sec-title p { color: var(--muted); font-size: 0.9rem; }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.15rem; margin-bottom: 1.75rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-bottom: 1.75rem; }
-
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.35rem; box-shadow: var(--shadow);
-    }
-    .card h3 { color: var(--blue); font-size: 1.08rem; margin-bottom: 0.5rem; font-weight: 700; }
-    .card p, .card li { color: var(--slate); font-size: 0.93rem; }
-    .card ul { padding-left: 1.2rem; margin-top: 0.45rem; }
-    .card li { margin-bottom: 0.3rem; }
-
-    /* 3-STEP SCHOOL PARTNERSHIP WORKFLOW */
-    .step-badge {
-      display: inline-block; background: var(--navy); color: var(--amber);
-      font-family: var(--mono); font-size: 0.75rem; font-weight: 800;
-      padding: 0.2rem 0.6rem; border-radius: 6px; margin-bottom: 0.5rem;
-    }
-
-    /* NCERT SYLLABUS-TO-HARDWARE MAPPER */
-    .mapper-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 1.4rem; box-shadow: var(--shadow); margin-bottom: 1.75rem;
-    }
-    .filter-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-    .f-btn {
-      background: #f8fafc; border: 1px solid var(--border); color: var(--slate);
-      padding: 0.4rem 0.85rem; border-radius: 8px; font-weight: 700; font-size: 0.83rem; cursor: pointer;
-    }
-    .f-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .map-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    .map-table th { background: var(--navy); color: #fff; text-align: left; padding: 0.65rem 0.85rem; }
-    .map-table td { padding: 0.65rem 0.85rem; border-bottom: 1px solid var(--border); color: var(--slate); }
-    .map-table tr:nth-child(even) { background: #f8fafc; }
-
-    /* SWIPEABLE SCIENTIST QUOTE CLOUDS */
-    .quote-carousel {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 1.5rem; box-shadow: var(--shadow);
-      margin-bottom: 1.75rem; touch-action: pan-y;
-    }
-    .quote-stage { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
-    .sci-portrait-box {
-      width: 104px; height: 104px; border-radius: 16px; border: 3px solid var(--amber);
-      background: #0f172a; flex-shrink: 0; overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .sci-portrait-box img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-    .speech-cloud {
-      flex: 1; min-width: 240px; background: var(--blue-bg); border: 2px solid #7dd3fc;
-      border-radius: 18px; padding: 1.1rem 1.3rem;
-    }
-    .speech-cloud p { font-size: 0.98rem; color: var(--navy); font-style: italic; margin-bottom: 0.45rem; }
-    .speech-cloud strong { color: var(--blue); font-size: 0.9rem; }
-    .carousel-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
-    .c-btn {
-      background: var(--navy); color: #fff; border: none; padding: 0.45rem 0.9rem;
-      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
-    }
-    .dots { display: flex; gap: 0.4rem; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; cursor: pointer; }
-    .dot.active { background: var(--amber); width: 22px; border-radius: 999px; }
-
-    /* FAQ ACCORDION */
-    details.faq-item {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 0.9rem 1.15rem; margin-bottom: 0.65rem; box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-    }
-    details.faq-item summary { font-weight: 700; color: var(--navy); cursor: pointer; font-size: 0.95rem; }
-    details.faq-item p { margin-top: 0.55rem; color: var(--slate); font-size: 0.9rem; }
-
-    /* INTERACTIVE LABS */
-    .lab-box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-left: 5px solid var(--amber); border-radius: 14px;
-      padding: 1.35rem; margin-bottom: 1.35rem; box-shadow: var(--shadow);
-    }
-    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: center; margin-top: 0.85rem; }
-    .lab-screen { background: #0f172a; border-radius: 12px; padding: 0.85rem; text-align: center; color: #fff; }
-    .ctrl { margin-bottom: 0.8rem; }
-    .ctrl label { display: block; font-family: var(--mono); font-size: 0.85rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
-    input[type="range"] { width: 100%; accent-color: var(--blue); cursor: pointer; }
-    .telemetry {
-      font-family: var(--mono); font-size: 0.84rem; font-weight: 700;
-      background: #f1f5f9; border: 1px solid var(--border); color: var(--navy);
-      padding: 0.55rem 0.85rem; border-radius: 8px;
-    }
-    .action-btn {
-      padding: 0.55rem 1rem; border-radius: 8px; border: none; font-weight: 700;
-      cursor: pointer; font-family: var(--mono); margin-right: 0.4rem; margin-bottom: 0.6rem;
-    }
-
-    /* LIVE C++ CODE INSPECTOR */
-    .code-drawer {
-      margin-top: 1rem; background: #0f172a; color: #e2e8f0; border-radius: 10px;
-      padding: 1rem; font-family: var(--mono); font-size: 0.82rem; display: none;
-    }
-    .code-drawer pre { overflow-x: auto; line-height: 1.45; }
-    .thresh-input {
-      width: 64px; background: #1e293b; color: #fbbf24; border: 1px solid #f59e0b;
-      border-radius: 4px; padding: 0.15rem 0.35rem; font-family: var(--mono); font-weight: 800;
-    }
-
-    /* VIRTUAL JOYSTICK PAD */
-    .joy-wrap { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
-    .joy-base {
-      width: 112px; height: 112px; border-radius: 50%;
-      background: radial-gradient(circle, #1e293b 35%, #0f172a 100%);
-      border: 3px solid var(--amber); position: relative; touch-action: none; cursor: grab;
-      box-shadow: inset 0 0 14px rgba(0,0,0,0.6);
-    }
-    .joy-stick {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fbbf24, #d97706);
-      border: 2px solid #fff; position: absolute; top: 32px; left: 32px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.45); pointer-events: none;
-    }
-
-    /* CERTIFICATE LIVE PREVIEWER */
-    .cert-frame {
-      background: #fffbeb; border: 6px double #b45309; border-radius: 12px;
-      padding: 1.5rem; text-align: center; box-shadow: var(--shadow); margin-top: 1.25rem;
-    }
-    .cert-sigs {
-      display: flex; justify-content: space-around; margin-top: 1.4rem;
-      border-top: 1px dashed #d97706; padding-top: 0.65rem; font-size: 0.82rem; font-weight: 700;
-    }
-
-    /* GALLERY & LEARNING RESOURCES */
-    .photo-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; box-shadow: var(--shadow);
-    }
-    .photo-slot {
-      height: 195px; background: #0f172a; display: flex; align-items: center; justify-content: center;
-      color: #94a3b8; font-family: var(--mono); font-size: 0.8rem; text-align: center; padding: 1rem;
-    }
-    .photo-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .res-badge {
-      display: inline-block; font-family: var(--mono); font-size: 0.72rem; font-weight: 800;
-      padding: 0.18rem 0.55rem; border-radius: 6px; margin-bottom: 0.45rem;
-      background: var(--blue-bg); color: var(--blue);
-    }
-    .res-actions { display: flex; gap: 0.5rem; margin-top: 0.85rem; flex-wrap: wrap; }
-
-    /* DEVELOPMENTS BLUEPRINT CARDS */
-    .dev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.15rem; margin-bottom: 1.75rem; }
-    .dev-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 1.25rem; box-shadow: var(--shadow);
-    }
-    .dev-badge {
-      display: inline-block; background: var(--amber-bg); color: #92400e;
-      font-family: var(--mono); font-size: 0.74rem; font-weight: 800;
-      padding: 0.2rem 0.6rem; border-radius: 6px; margin-bottom: 0.5rem;
-    }
-    .prog-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 0.75rem; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--amber)); }
-
-    /* GOOGLE FORM EMBED */
-    .form-wrap {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1rem; box-shadow: var(--shadow);
-    }
-    .form-wrap iframe { width: 100%; height: 760px; border: none; border-radius: 8px; }
-
-    /* QR MODAL */
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
-      z-index: 300; display: none; align-items: center; justify-content: center; padding: 1rem;
-    }
-    .modal-card {
-      background: #fff; border-radius: 16px; padding: 1.5rem; max-width: 340px; width: 100%;
-      text-align: center; border-top: 5px solid var(--amber);
-    }
-
-    /* INSTITUTIONAL GOAL / VISION / MISSION BAND ABOVE FOOTER */
-    .gvm-band { background: #ffffff; border-top: 2px solid var(--border); padding: 2.25rem 1.25rem; }
-    .gvm-inner { max-width: 1160px; margin: 0 auto; }
-    .gvm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.15rem; margin-top: 1rem; }
-    .gvm-card {
-      background: #f8fafc; border: 1px solid var(--border); border-top: 4px solid var(--blue);
-      border-radius: 12px; padding: 1.2rem;
-    }
-    .gvm-card h4 { color: var(--navy); font-size: 1.05rem; margin-bottom: 0.4rem; font-weight: 800; }
-    .gvm-card p { color: var(--slate); font-size: 0.9rem; }
-
-    /* PIXELBOT WIDGET */
-    .bot-fab {
-      position: fixed; bottom: 18px; right: 18px; z-index: 150;
-      background: var(--navy); color: #fff; border: 2px solid var(--amber);
-      border-radius: 999px; padding: 0.72rem 1.15rem; font-weight: 700; cursor: pointer;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
-    }
-    .bot-box {
-      position: fixed; bottom: 74px; right: 18px; z-index: 150;
-      width: 325px; max-width: calc(100vw - 32px);
-      background: #fff; border: 2px solid var(--navy); border-radius: 14px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25); display: none; overflow: hidden;
-    }
-    .bot-top { background: var(--navy); color: #fff; padding: 0.7rem 1rem; display: flex; justify-content: space-between; align-items: center; }
-    .bot-msgs { padding: 0.8rem; max-height: 240px; overflow-y: auto; font-size: 0.85rem; }
-    .b-msg { background: #f1f5f9; padding: 0.55rem 0.75rem; border-radius: 10px; margin-bottom: 0.5rem; color: var(--navy); }
-    .u-msg { background: var(--amber-bg); padding: 0.5rem 0.75rem; border-radius: 10px; margin-bottom: 0.5rem; text-align: right; font-weight: 600; }
-    .bot-quick { padding: 0.6rem; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 0.35rem; background: #f8fafc; }
-    .q-chip { background: #fff; border: 1px solid var(--border); padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.75rem; cursor: pointer; font-weight: 600; }
-
-    footer {
-      background: var(--navy); color: #cbd5e1; text-align: center;
-      padding: 2rem 1rem; font-size: 0.88rem; border-top: 4px solid var(--amber);
-    }
-
-    @media print {
-      #orbitLayer, header.topbar, .bot-fab, .bot-box, .cta-group, .quote-carousel { display: none !important; }
-      body { background: #fff; }
-      .page-section { display: block !important; }
-      #page-labs, #page-developments, #page-resources, #page-enquiry { display: none !important; }
-    }
-
-    @media (max-width: 900px) {
-      .desktop-nav { display: none; }
-      .hero, .lab-grid { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 1.65rem; }
-    }
-  </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "PixelActuate Hub",
+  "slogan": "Concepts in Motion",
+  "url": "https://hari1930.github.io/PixelActuate_Hub/",
+  "logo": "https://hari1930.github.io/PixelActuate_Hub/assets/img/logo.jpg",
+  "email": "pixelactuate.edtech@gmail.com",
+  "telephone": "+91-93913-62323",
+  "areaServed": "Hyderabad, Telangana, India",
+  "founder": { "@type": "Person", "name": "Hari Pavan P", "url": "https://hari1930.github.io/", "jobTitle": "ADAS & Embedded Systems Developer" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN" }
+}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- PERIMETER SOLAR-SYSTEM ORBITING FORMULAS -->
-  <div id="orbitLayer"></div>
+<!-- Floating formulas around the screen edge (desktop). Click one to learn it. -->
+<div class="orbit" id="orbit" aria-hidden="false" aria-label="Floating formulas. Select one to learn what it means."></div>
+<div class="f-card" id="fCard" role="dialog" aria-modal="false" aria-labelledby="fTitle">
+  <button class="x" type="button" aria-label="Close" data-close>×</button>
+  <div class="eq" id="fEq"></div>
+  <h4 id="fTitle"></h4>
+  <p id="fText"></p>
+  <p class="use" id="fUse"></p>
+</div>
 
-  <!-- QR SHARE MODAL -->
-  <div class="modal-overlay" id="qrModal" onclick="if(event.target===this)this.style.display='none'">
-    <div class="modal-card">
-      <h3 style="color:var(--navy); margin-bottom:0.35rem;">Scan to Open PixelActuate Hub</h3>
-      <p style="font-size:0.84rem; color:var(--muted); margin-bottom:0.85rem;">Share directly with School Principals, Teachers &amp; Parents</p>
-      <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://hari1930.github.io/PixelActuate_Hub/" alt="PixelActuate Hub QR Code" style="width:190px; height:190px; border:2px solid var(--border); border-radius:10px; padding:6px;" />
-      <div style="font-family:var(--mono); font-size:0.75rem; color:var(--blue); margin:0.65rem 0;">hari1930.github.io/PixelActuate_Hub</div>
-      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="document.getElementById('qrModal').style.display='none'">Close QR</button>
-    </div>
+<!-- ===================== Header ===================== -->
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="PixelActuate Hub, back to top">
+      <img src="assets/img/logo-mark.jpg" alt="" width="44" height="44" />
+      <span><b>PixelActuate Hub</b><small>Concepts in Motion</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#programs">Programs</a>
+      <a href="#bootcamp">Bootcamp</a>
+      <a href="#labs">Live labs</a>
+      <a href="#resources">Resources</a>
+      <a href="#founder">Founder</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="orbitToggle" type="button" aria-pressed="true" title="Floating formulas on/off" aria-label="Floating formulas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5H7l6 7-6 7h11"/></svg>
+    </button>
+    <button class="icon-btn theme-btn" id="themeToggle" type="button" title="Switch light / dark" aria-label="Switch to dark mode">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
+    <a class="btn btn-primary btn-sm head-cta" href="#contact">Book a demo</a>
+    <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
+</header>
 
-  <!-- LEFT SLIDE-OUT ENGINEERING DASHBOARD -->
-  <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
-  <aside class="drawer" id="sideDrawer">
+<main id="main">
+
+<!-- ===================== Hero ===================== -->
+<section class="hero" id="top">
+  <div class="wrap hero-in">
     <div>
-      <div class="drawer-head">
-        <strong style="color: var(--amber); font-family: var(--mono);">⚙️ Engineering Dashboard</strong>
-        <button onclick="toggleDrawer(false)" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;">✕</button>
+      <span class="badge"><span class="dot"></span>Now booking RoboQuest bootcamps for schools</span>
+      <h1>Class 6–10 science, <span class="typed" id="typed" aria-live="off">wired up and moving.</span></h1>
+      <p class="lede">PixelActuate Hub brings Arduino kits, sensors and a working embedded-systems engineer into your school. Students build a real automated gate in four Saturdays, and finally see why the formulas in their textbook work.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/919391362323?text=Hello%20Hari%20Pavan%2C%20I%27d%20like%20to%20book%20a%20free%2010-minute%20PixelActuate%20Hub%20demo%20at%20our%20school." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+          Book a free school demo</a>
+        <a class="btn btn-outline" href="#labs">Try the live labs</a>
       </div>
-      <div class="drawer-links">
-        <button class="drawer-btn active" data-page="home" onclick="goPage('home')">🏠 Overview &amp; Syllabus Map</button>
-        <button class="drawer-btn" data-page="labs" onclick="goPage('labs')">🕹️ Interactive Labs &amp; Code</button>
-        <button class="drawer-btn" data-page="bootcamp" onclick="goPage('bootcamp')">🤖 Year-End Bootcamp</button>
-        <button class="drawer-btn" data-page="resources" onclick="goPage('resources')">📚 Learning Resources (PDFs)</button>
-        <button class="drawer-btn" data-page="developments" onclick="goPage('developments')">🛠️ Developments &amp; Gallery</button>
-        <button class="drawer-btn" data-page="enquiry" onclick="goPage('enquiry')">📋 Enquiry &amp; Founder</button>
-      </div>
+      <dl class="stats">
+        <div><dt>Programme</dt><dd>4 Saturdays</dd></div>
+        <div><dt>Each session</dt><dd>60 minutes</dd></div>
+        <div><dt>Batch</dt><dd>12–16 students</dd></div>
+                <div><dt>Kit cost to school</dt><dd>₹0</dd></div>
+      </dl>
     </div>
-    <div style="font-size: 0.78rem; color: #94a3b8; border-top: 1px solid #334155; padding-top: 0.75rem;">
-      WhatsApp: +91 93913 62323<br/>pixelactuate.edtech@gmail.com
-    </div>
-  </aside>
 
-  <div class="app-wrap">
-    <!-- TOP HEADER -->
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="left-cluster">
-          <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="Open Engineering Dashboard">☰</button>
-          <a href="#home" class="brand" onclick="goPage('home'); return false;">
-            <img src="logo.jpg" alt="PixelActuate Hub Logo" onerror="this.style.display='none'" />
-            <div class="brand-title">
-              <strong>PixelActuate Hub</strong>
-              <span>Concepts in Motion • Robotics &amp; STEM</span>
-            </div>
-          </a>
-        </div>
-
-        <nav class="desktop-nav">
-          <button class="nav-pill active" data-page="home" onclick="goPage('home')">Overview</button>
-          <button class="nav-pill" data-page="labs" onclick="goPage('labs')">Interactive Labs</button>
-          <button class="nav-pill" data-page="bootcamp" onclick="goPage('bootcamp')">Year-End Bootcamp</button>
-          <button class="nav-pill" data-page="resources" onclick="goPage('resources')">Learning Resources</button>
-          <button class="nav-pill" data-page="developments" onclick="goPage('developments')">Developments</button>
-          <button class="nav-pill" data-page="enquiry" onclick="goPage('enquiry')">Enquiry &amp; Founder</button>
-        </nav>
-
-        <button class="qr-trigger" onclick="document.getElementById('qrModal').style.display='flex'">📱 QR Share</button>
-      </div>
-    </header>
-
-    <main class="container">
-
-      <!-- ==================== PAGE 1: OVERVIEW ==================== -->
-      <section id="page-home" class="page-section active">
-        <div class="hero">
-          <div>
-            <span class="tag-live">● ENROLLING: YEAR-END YOUNG INNOVATORS BOOTCAMP</span>
-            <h1>Hands-On <span>Robotics, Automation, Physics &amp; Math</span> for Young Minds</h1>
-            <div class="tagline-box">
-              Precision-engineered STEM education: building deep conceptual clarity from the ground up at a fraction of conventional EdTech costs.
-            </div>
-            <p>
-              Founded by Hari Pavan P (Automotive ADAS &amp; Embedded Systems Developer), PixelActuate Hub empowers Class 6–10 students to understand how the modern automated world works—building real sensor-driven robots and mastering Physics and Mathematics through practical experimentation.
-            </p>
-            <div class="cta-group">
-              <button class="btn-primary" onclick="goPage('labs')">🕹️ Try Interactive Labs</button>
-              <button class="btn-primary" style="background: var(--blue);" onclick="goPage('resources')">📚 Free Learning PDFs</button>
-              <button class="btn-primary" style="background: #475569;" onclick="window.print()">🖨️ Print 1-Page Proposal</button>
-              <a class="btn-wa" href="https://wa.me/919391362323?text=Hello%20Hari%20Pavan,%20I%20visited%20PixelActuate%20Hub%20and%20want%20to%20enquire." target="_blank">💬 WhatsApp: +91 93913 62323</a>
-            </div>
+    <div>
+      <div class="device" id="heroGate">
+        <div class="device-bar"><span style="display:flex;align-items:center"><span class="lights"><i></i><i></i><i></i></span><b>smart_gate.ino, running live</b></span><span class="status" data-g="status">Gate closed</span></div>
+        <div class="device-body">
+          <svg viewBox="0 0 340 150" role="img" aria-label="Animated smart gate: an ultrasonic sensor lifts the barrier when the car comes close">
+            <rect x="0" y="122" width="340" height="28" fill="#14264A"/>
+            <line x1="0" y1="136" x2="340" y2="136" stroke="#2F4672" stroke-width="2" stroke-dasharray="14 10"/>
+            <rect x="26" y="58" width="26" height="64" rx="4" fill="#24375A" stroke="#7FB8F0" stroke-width="1.5"/>
+            <circle cx="34" cy="70" r="4.5" fill="#0A1528" stroke="#7FB8F0"/><circle cx="44" cy="70" r="4.5" fill="#0A1528" stroke="#7FB8F0"/>
+            <g data-g="waves" stroke="#7FB8F0" fill="none" stroke-width="1.6"><path d="M58 62 q6 8 0 16"/><path d="M64 58 q9 12 0 24"/><path d="M70 54 q12 16 0 32"/></g>
+            <g data-g="arm" transform="rotate(0 39 84)" style="transition:transform .45s cubic-bezier(.3,1.4,.5,1)"><rect x="39" y="80" width="150" height="9" rx="4.5" fill="#E2711D"/><rect x="70" y="80" width="14" height="9" fill="#fff" opacity=".85"/><rect x="112" y="80" width="14" height="9" fill="#fff" opacity=".85"/><rect x="154" y="80" width="14" height="9" fill="#fff" opacity=".85"/></g>
+            <circle cx="39" cy="84" r="6" fill="#fff"/>
+            <g data-g="car" transform="translate(240 94)">
+              <rect x="0" y="10" width="62" height="18" rx="6" fill="#2FBF84"/><path d="M12 10 l8 -10 h22 l8 10z" fill="#A7F0CD"/>
+              <circle cx="14" cy="29" r="6" fill="#0A1528" stroke="#C9D6E6" stroke-width="2"/><circle cx="48" cy="29" r="6" fill="#0A1528" stroke="#C9D6E6" stroke-width="2"/>
+            </g>
+            <text data-g="dist" x="210" y="24" fill="#C9D6E6" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">distance: 70 cm</text>
+          </svg>
+          <div class="range-row">
+            <label for="heroSlider">Drive the car</label>
+            <input type="range" id="heroSlider" min="5" max="70" value="70" />
+            <output data-g="out">70 cm</output>
           </div>
-
-          <div class="logo-showcase">
-            <img src="logo.jpg" alt="PixelActuate Hub Official Emblem" onerror="this.style.display='none'" />
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
-              <div style="background:#f8fafc; padding:0.55rem; border-radius:8px; border:1px solid var(--border);"><strong style="color:var(--blue); font-family:var(--mono);">₹0 Cost</strong><div style="font-size:0.75rem; color:var(--muted);">School Lab Setup</div></div>
-              <div style="background:#f8fafc; padding:0.55rem; border-radius:8px; border:1px solid var(--border);"><strong style="color:var(--amber-dark); font-family:var(--mono);">Class 6–10</strong><div style="font-size:0.75rem; color:var(--muted);">CBSE / ICSE / State</div></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- LIVE INDUSTRIAL CONVEYOR BELT VISUALIZER -->
-        <div class="automation-strip">
-          <div>
-            <strong style="color: var(--amber); font-family: var(--mono); font-size: 0.9rem;">🏭 INDUSTRIAL AUTOMATION PIPELINE:</strong>
-            <div style="font-size: 0.8rem; color: #cbd5e1;">SENSE → COMPUTE → ACTUATE IN REAL TIME</div>
-          </div>
-          <div class="belt-track">
-            <div class="belt-pkg">1. SENSORS</div>
-            <div class="belt-pkg" style="animation-delay: 2s; background: #38bdf8;">2. EMBEDDED C</div>
-            <div class="belt-pkg" style="animation-delay: 4s; background: #4ade80;">3. ROBOTIC ARM</div>
-          </div>
-        </div>
-
-        <!-- 3-STEP SCHOOL PARTNERSHIP WORKFLOW -->
-        <div class="sec-title">
-          <h2>How a School Partnership Works (3 Simple Steps)</h2>
-          <p>Zero administrative burden and zero hardware investment for school management</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <span class="step-badge">STEP 01 • 10-MIN DEMO</span>
-            <h3>Live Principal Desk Demo</h3>
-            <p>We demonstrate our working Ultrasonic Smart Gate prototype directly at your desk and share the 4-week student circular for Class 6–10.</p>
-          </div>
-          <div class="card">
-            <span class="step-badge">STEP 02 • FRIDAY LOCK-IN</span>
-            <h3>Batch Formation (12–16 Students)</h3>
-            <p>Interested students register through the class teacher by Friday. We organize them into 4 hardware teams and bring all kits on Saturday.</p>
-          </div>
-          <div class="card">
-            <span class="step-badge">STEP 03 • GRADUATION</span>
-            <h3>4-Saturday Bootcamp &amp; Showcase</h3>
-            <p>Students build working robots in your existing computer lab and graduate with dual-signed certificates carrying your Principal signature &amp; school seal.</p>
-          </div>
-        </div>
-
-        <!-- INTERACTIVE NCERT / CBSE SYLLABUS-TO-HARDWARE MAPPER -->
-        <div class="sec-title">
-          <h2>NCERT / CBSE Syllabus-to-Hardware Mapper</h2>
-          <p>Filter by class or subject to see how every robotics experiment reinforces school exam chapters</p>
-        </div>
-        <div class="mapper-box">
-          <div class="filter-row">
-            <button class="f-btn active" onclick="filterSyllabus('ALL', this)">All Classes (6–10)</button>
-            <button class="f-btn" onclick="filterSyllabus('Physics', this)">⚡ Physics Chapters</button>
-            <button class="f-btn" onclick="filterSyllabus('Math', this)">📐 Math Chapters</button>
-            <button class="f-btn" onclick="filterSyllabus('Class 8', this)">Class 8</button>
-            <button class="f-btn" onclick="filterSyllabus('Class 9-10', this)">Class 9 &amp; 10</button>
-          </div>
-          <div style="overflow-x: auto;">
-            <table class="map-table" id="syllabusTable">
-              <thead>
-                <tr>
-                  <th>Class</th>
-                  <th>Subject &amp; Chapter</th>
-                  <th>Hands-On Hardware / Code Build</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr data-tags="ALL Physics Class 6-7"><td><strong>Class 6–7</strong></td><td>Physics: Electricity &amp; Circuits</td><td>Breadboard LED switching, open/closed loops &amp; series/parallel current testing</td></tr>
-                <tr data-tags="ALL Math Class 6-7"><td><strong>Class 6–7</strong></td><td>Math: Angles &amp; Mensuration</td><td>Programming exact 0°–180° servo arm rotation angles &amp; perimeter path tracking</td></tr>
-                <tr data-tags="ALL Physics Class 8"><td><strong>Class 8</strong></td><td>Physics: Sound &amp; Echo Reflection</td><td>HC-SR04 Ultrasonic rangefinder measuring distance via speed of sound ($d = vt/2$)</td></tr>
-                <tr data-tags="ALL Math Class 8"><td><strong>Class 8</strong></td><td>Math: Linear Equations &amp; Ratios</td><td>Mapping analog sensor voltage (0–1023) to physical distance thresholds</td></tr>
-                <tr data-tags="ALL Physics Class 9-10"><td><strong>Class 9–10</strong></td><td>Physics: Ohm's Law &amp; Electromagnetism</td><td>Calculating resistor values ($V = IR$) and PWM duty-cycle motor speed control</td></tr>
-                <tr data-tags="ALL Math Class 9-10"><td><strong>Class 9–10</strong></td><td>Math: Trigonometry &amp; Coordinate Geometry</td><td>2-axis robotic arm kinematics and projectile trajectory range calculations</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- SWIPEABLE SCIENTIST QUOTE CLOUDS -->
-        <div class="sec-title">
-          <h2>Voices of Discovery (Swipe or Tap to Explore)</h2>
-          <p>Great pioneers across Physics, Mathematics, Robotics, and Engineering</p>
-        </div>
-        <div class="quote-carousel" id="quoteBox">
-          <div class="quote-stage">
-            <div id="sciAvatar" class="sci-portrait-box"></div>
-            <div class="speech-cloud">
-              <p id="sciQuote"></p>
-              <strong id="sciName"></strong>
-            </div>
-          </div>
-          <div class="carousel-controls">
-            <button class="c-btn" onclick="prevQuote()">← Previous</button>
-            <div class="dots" id="quoteDots"></div>
-            <button class="c-btn" onclick="nextQuote()">Next →</button>
-          </div>
-        </div>
-
-        <!-- SMART FAQ ACCORDION -->
-        <div class="sec-title">
-          <h2>Frequently Asked Questions (Principals &amp; Parents)</h2>
-          <p>Clear answers on logistics, safety, and academic alignment</p>
-        </div>
-        <details class="faq-item">
-          <summary>1. Does the school need to purchase Arduino kits, sensors, or laptops?</summary>
-          <p>No—zero infrastructure expenditure is required. PixelActuate Hub brings all microcontrollers, breadboards, sensors, motors, and jumper kits. We only use 4 desktops in your existing computer lab for 60 minutes on Saturday.</p>
-        </details>
-        <details class="faq-item">
-          <summary>2. How does a 4-week bootcamp fit into school exam schedules?</summary>
-          <p>Sessions run for just 60 minutes on Saturdays (typically during the last period or activity slot) and conclude cleanly in 4 weeks—reinforcing Physics electricity/sound and Math logic right before exams.</p>
-        </details>
-        <details class="faq-item">
-          <summary>3. Are the electronics safe for Class 6–10 students?</summary>
-          <p>Yes, 100%. All classroom circuits operate on low-voltage 5V DC USB power with zero high-voltage AC connections and no soldering irons required.</p>
-        </details>
-        <details class="faq-item">
-          <summary>4. How can parents enroll their child for weekend Math, Physics, or Robotics tuitions?</summary>
-          <p>Visit the <strong>Enquiry &amp; Founder</strong> tab to submit our 60-second Google Form or message us directly on WhatsApp (+91 93913 62323) for batch timings.</p>
-        </details>
-      </section>
-
-      <!-- ==================== PAGE 2: INTERACTIVE LABS ==================== -->
-      <section id="page-labs" class="page-section">
-        <div class="sec-title">
-          <h2>Interactive Engineering &amp; STEM Labs</h2>
-          <p>Control a 2-axis robotic arm with a joystick, launch projectiles, flip circuits, and edit live Arduino C++ code</p>
-        </div>
-
-        <!-- LAB 1: INTERACTIVE JOYSTICK ROBOTIC ARM PICK & PLACE -->
-        <div class="lab-box">
-          <h3>1. Industrial Robotics Lab — Joystick Pick-and-Place Robotic Arm</h3>
-          <p style="font-size:0.9rem; color:var(--slate);">Drag the joystick to move the robotic gripper over the green crate, click <strong>GRAB</strong>, move it to the orange <strong>DROP ZONE</strong>, and click <strong>RELEASE</strong> to score!</p>
-          <div class="lab-grid">
-            <div>
-              <div class="joy-wrap">
-                <div class="joy-base" id="joyBase">
-                  <div class="joy-stick" id="joyStick"></div>
-                </div>
-                <div>
-                  <button class="action-btn" style="background: var(--blue); color: #fff; display:block; width:145px;" onclick="toggleGripper()" id="gripBtn">🤏 GRAB CRATE</button>
-                  <button class="action-btn" style="background: var(--slate); color: #fff; display:block; width:145px;" onclick="resetArmGame()">↺ RESET ARM</button>
-                </div>
-              </div>
-              <div class="telemetry" id="armTelemetry">GRIPPER: OPEN | CRATES DELIVERED: 0</div>
-            </div>
-            <div class="lab-screen">
-              <svg width="290" height="165" viewBox="0 0 290 165">
-                <rect x="10" y="142" width="270" height="12" rx="3" fill="#334155"/>
-                <rect x="200" y="134" width="62" height="8" rx="2" fill="#f59e0b"/>
-                <text x="231" y="128" fill="#fbbf24" font-size="9" font-family="monospace" text-anchor="middle">DROP ZONE</text>
-                <rect x="28" y="120" width="38" height="22" rx="4" fill="#38bdf8"/>
-                <line id="armLink1" x1="47" y1="120" x2="105" y2="70" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
-                <line id="armLink2" x1="105" y1="70" x2="135" y2="95" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
-                <circle cx="47" cy="120" r="6" fill="#f59e0b"/>
-                <circle id="elbowJoint" cx="105" cy="70" r="6" fill="#f59e0b"/>
-                <g id="gripperHead" transform="translate(135, 95)">
-                  <rect x="-10" y="-4" width="20" height="8" rx="3" fill="#f59e0b"/>
-                  <line id="clawL" x1="-8" y1="4" x2="-12" y2="15" stroke="#38bdf8" stroke-width="3"/>
-                  <line id="clawR" x1="8" y1="4" x2="12" y2="15" stroke="#38bdf8" stroke-width="3"/>
-                </g>
-                <rect id="payloadBox" x="85" y="122" width="20" height="20" rx="3" fill="#22c55e" stroke="#fff" stroke-width="1.5"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- LAB 2: FUN MATH PROJECTILE TRAJECTORY LAB -->
-        <div class="lab-box" style="border-left-color: var(--blue);">
-          <h3>2. Math Lab — Rocket Trajectory &amp; Trigonometry Simulator</h3>
-          <p style="font-size:0.9rem; color:var(--slate);">Adjust Launch Angle ($\theta$) and Speed ($v$) to plot the parabola and hit the target zone at <strong>180 m</strong>!</p>
-          <div class="lab-grid">
-            <div>
-              <div class="ctrl">
-                <label>Launch Angle ($\theta$): <span id="angTxt" style="color:var(--blue);">45°</span></label>
-                <input type="range" id="angSlider" min="15" max="75" value="45" oninput="updateProjectile()" />
-              </div>
-              <div class="ctrl">
-                <label>Launch Speed ($v$): <span id="velTxt" style="color:var(--amber-dark);">42 m/s</span></label>
-                <input type="range" id="velSlider" min="25" max="55" value="42" oninput="updateProjectile()" />
-              </div>
-              <div class="telemetry" id="projReadout">Range R = (v²·sin2θ)/g = 180.0 m | 🎯 TARGET HIT!</div>
-            </div>
-            <div class="lab-screen">
-              <svg width="280" height="145" viewBox="0 0 280 145">
-                <line x1="15" y1="125" x2="265" y2="125" stroke="#475569" stroke-width="2"/>
-                <rect x="193" y="119" width="24" height="6" rx="2" fill="#22c55e"/>
-                <text x="205" y="139" fill="#4ade80" font-size="9" font-family="monospace" text-anchor="middle">TARGET (180m)</text>
-                <path id="trajPath" d="M 25 125 Q 115 20 205 125" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 3"/>
-                <circle id="projDot" cx="205" cy="125" r="6" fill="#38bdf8"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- LAB 3: PHYSICS ELECTRICAL CIRCUIT -->
-        <div class="lab-box" style="border-left-color: var(--green);">
-          <h3>3. Physics Lab — Open/Close Electrical Circuit &amp; Ohm's Law ($V = I \times R$)</h3>
-          <p style="font-size:0.9rem; color:var(--slate);">Flip the switch to close the circuit and adjust Voltage and Resistance to control current through the LED.</p>
-          <div class="lab-grid">
-            <div>
-              <button id="swBtn" class="action-btn" style="background: var(--red); color: #fff;" onclick="toggleSwitch()">SWITCH: OPEN (OFF)</button>
-              <div class="ctrl">
-                <label>Voltage ($V$): <span id="vTxt" style="color:var(--amber-dark);">5 V</span></label>
-                <input type="range" id="vSlide" min="1" max="12" value="5" oninput="calcOhm()" />
-              </div>
-              <div class="ctrl">
-                <label>Resistance ($R$): <span id="rTxt" style="color:var(--blue);">220 Ω</span></label>
-                <input type="range" id="rSlide" min="50" max="1000" step="10" value="220" oninput="calcOhm()" />
-              </div>
-              <div class="telemetry" id="ohmOut">I = 0.0 mA | Circuit Open</div>
-            </div>
-            <div class="lab-screen">
-              <svg width="260" height="130" viewBox="0 0 260 130">
-                <rect x="30" y="25" width="200" height="80" rx="8" fill="none" stroke="#64748b" stroke-width="3"/>
-                <rect x="18" y="50" width="24" height="30" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
-                <text x="30" y="69" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">DC</text>
-                <circle id="ledHalo" cx="230" cy="65" r="22" fill="#22c55e" opacity="0"/>
-                <circle id="ledBulb" cx="230" cy="65" r="10" fill="#334155" stroke="#cbd5e1" stroke-width="2"/>
-                <line id="bladeLine" x1="105" y1="25" x2="140" y2="10" stroke="#ef4444" stroke-width="3"/>
-                <circle cx="105" cy="25" r="3.5" fill="#fff"/><circle cx="145" cy="25" r="3.5" fill="#fff"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <!-- LAB 4: ROBOTICS SMART GATE + LIVE EMBEDDED C++ INSPECTOR -->
-        <div class="lab-box">
-          <h3>4. Robotics Lab — Automated Ultrasonic Smart Gate &amp; Live Firmware</h3>
-          <p style="font-size:0.9rem; color:var(--slate);">Move the vehicle closer to the sensor—or click <strong>Inspect Arduino C++ Code</strong> to edit the trigger threshold live!</p>
-          <div class="lab-grid">
-            <div>
-              <div class="ctrl">
-                <label>Sensor Distance: <span id="dTxt" style="color:var(--blue);">45 cm</span> (Trigger &le; <span id="trigLbl">20</span> cm)</label>
-                <input type="range" id="gateSlider" min="5" max="70" value="45" oninput="moveGate()" />
-              </div>
-              <div class="telemetry" id="gOut" style="margin-bottom:0.65rem;">🚧 GATE CLOSED (0°) • Buzzer OFF</div>
-              <button class="action-btn" style="background: var(--navy); color: var(--amber);" onclick="toggleCodePanel()">💻 View / Edit Embedded C++ Code</button>
-            </div>
-            <div class="lab-screen">
-              <svg width="260" height="130" viewBox="0 0 260 130">
-                <rect x="10" y="105" width="240" height="12" rx="3" fill="#334155"/>
-                <rect x="25" y="55" width="22" height="50" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
-                <g id="gateArm" transform="rotate(0 36 68)">
-                  <rect x="36" y="64" width="115" height="8" rx="4" fill="#f59e0b"/>
-                </g>
-                <g id="roboCar" transform="translate(175, 82)">
-                  <rect x="0" y="6" width="44" height="16" rx="4" fill="#22c55e"/>
-                  <rect x="8" y="0" width="24" height="10" rx="3" fill="#86efac"/>
-                </g>
-              </svg>
-            </div>
-          </div>
-
-          <div class="code-drawer" id="codePanel">
-            <div style="color:#38bdf8; margin-bottom:0.4rem; font-weight:bold;">// Non-Blocking Arduino Firmware (Edit TRIGGER_CM below and test the slider!)</div>
-            <pre>#include &lt;Servo.h&gt;
-Servo gateServo;
-const int TRIGGER_CM = <input type="number" id="threshInput" class="thresh-input" value="20" min="5" max="65" oninput="updateThreshold(this.value)" />; // &lt;-- Edit threshold (5–65 cm)
-
-void loop() {
-  long distance = readUltrasonicCM(); // Pin 2 Echo
-  if (distance &lt;= TRIGGER_CM) {
-    gateServo.write(90);              // Pin 9 PWM: Instant Lift
-    digitalWrite(8, HIGH);            // Pin 8: Alert Buzzer ON
-  } else {
-    gateServo.write(0);               // Barrier Closed
-    digitalWrite(8, LOW);
-  }
-}</pre>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== PAGE 3: YEAR-END BOOTCAMP ==================== -->
-      <section id="page-bootcamp" class="page-section">
-        <div class="sec-title">
-          <h2>Year-End Young Innovators Robotics &amp; Automation Bootcamp</h2>
-          <p>4-Week Practical Hardware &amp; Automation Sprint for Class 6th to 10th Students</p>
-        </div>
-
-        <div class="grid-2">
-          <div class="card" style="text-align: center;">
-            <img src="flyer.jpg" alt="Year-End Robotics Bootcamp Flyer" style="width: 100%; max-width: 390px; border-radius: 10px; border: 2px solid var(--amber);" />
-            <p style="font-size: 0.82rem; color: var(--muted); margin-top: 0.5rem;">Official Bootcamp Curriculum &amp; Roadmap</p>
-          </div>
-
-          <div>
-            <div class="card" style="margin-bottom: 1rem;">
-              <h3>🗓️ 4-Week Engineering Roadmap (60 Mins / Session)</h3>
-              <ul>
-                <li><strong>Week 1 — Circuit Foundations &amp; Logic:</strong> Current flow, breadboard wiring, resistors, and LED control logic.</li>
-                <li><strong>Week 2 — Touchless Sensors &amp; Alerts:</strong> Ultrasonic echo timing and IR obstacle detection systems.</li>
-                <li><strong>Week 3 — Robotic Actuation &amp; Kinematics:</strong> PWM signals and precision micro-servo motor control.</li>
-                <li><strong>Week 4 — Smart City Automation Finale:</strong> Building an automated emergency barrier gate + dual-signed Principal &amp; Founder certificate.</li>
-              </ul>
-            </div>
-
-            <div class="card" style="background: var(--amber-bg); border-color: var(--amber);">
-              <h3 style="color: #92400e;">🏫 Zero-Infrastructure Model for Schools</h3>
-              <ul>
-                <li><strong>₹0 School Investment:</strong> We bring all Arduino microcontrollers, sensors, motors, and breadboards.</li>
-                <li><strong>Small Focused Batches:</strong> 12–16 students (4 hardware teams) so every child wires and codes hands-on.</li>
-                <li><strong>Also Available:</strong> Weekend batches &amp; Class 6–10 Math/Physics conceptual tuitions.</li>
-              </ul>
-              <div style="margin-top: 1rem;">
-                <button class="btn-primary" onclick="goPage('enquiry')">Book Slot via Enquiry Form →</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- LIVE DUAL-SIGNED CERTIFICATE PREVIEWER -->
-        <div class="sec-title">
-          <h2>Live Co-Signed Student Certificate Preview</h2>
-          <p>Type a sample student name and school below to preview the graduation certificate</p>
-        </div>
-        <div class="card">
-          <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-            <input type="text" id="certStudent" placeholder="Type Student Name (e.g., Aarav Sharma)" oninput="updateCert()" style="flex:1; min-width:210px; padding:0.55rem 0.85rem; border:1px solid var(--border); border-radius:8px;" />
-            <input type="text" id="certSchool" placeholder="Type School Name (e.g., St. Mary's High School)" oninput="updateCert()" style="flex:1; min-width:210px; padding:0.55rem 0.85rem; border:1px solid var(--border); border-radius:8px;" />
-          </div>
-
-          <div class="cert-frame">
-            <div style="font-family:var(--mono); font-size:0.78rem; color:#92400e; font-weight:800;">PIXELACTUATE HUB • APPLIED STEM INITIATIVE</div>
-            <h3 style="font-size:1.35rem; color:var(--navy); margin:0.35rem 0;">CERTIFICATE OF PRACTICAL EXCELLENCE</h3>
-            <p style="font-size:0.88rem; color:var(--slate);">This is proudly awarded to</p>
-            <div id="certStudentOut" style="font-size:1.45rem; font-weight:800; color:var(--blue); margin:0.25rem 0;">[ Student Name ]</div>
-            <p style="font-size:0.88rem; color:var(--slate);">of <strong id="certSchoolOut">[ Partner School Name ]</strong> for successfully wiring, coding, and demonstrating an <strong>Automated Ultrasonic Smart Gate</strong> in the 4-Week Young Innovators Robotics &amp; Automation Bootcamp.</p>
-            <div class="cert-sigs">
-              <div>_______________________<br/>Principal Signature &amp; School Seal</div>
-              <div>_______________________<br/>Hari Pavan P • Founder, PixelActuate Hub</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== PAGE 4: LEARNING RESOURCES (4 SUBJECTS) ==================== -->
-      <section id="page-resources" class="page-section">
-        <div class="sec-title">
-          <h2>Open Learning Resources (PDFs, Notes &amp; Syntax Guides)</h2>
-          <p>Free downloadable study sheets across Robotics, Physics, Coding, and Mathematics</p>
-        </div>
-
-        <div class="filter-row">
-          <button class="f-btn active" onclick="filterResources('ALL', this)">All Subjects</button>
-          <button class="f-btn" onclick="filterResources('robotics', this)">🤖 Robotics</button>
-          <button class="f-btn" onclick="filterResources('physics', this)">⚡ Physics</button>
-          <button class="f-btn" onclick="filterResources('coding', this)">💻 Coding</button>
-          <button class="f-btn" onclick="filterResources('maths', this)">📐 Mathematics</button>
-        </div>
-
-        <div class="grid-2" id="resourceGrid">
-          <!-- RESOURCE 1: ARDUINO PDF -->
-          <div class="card" data-subj="robotics">
-            <span class="res-badge">ROBOTICS • PDF GUIDE</span>
-            <h3>🔌 Arduino Uno Pinout &amp; Breadboard Foundations</h3>
-            <p>Visual beginner handbook covering digital/analog I/O pins, 5V/GND breadboard rails, ultrasonic sensors, and SG90 servo wiring.</p>
-            <div class="res-actions">
-              <a class="btn-primary" href="learning_resources/robotics/arduino_basics.pdf" target="_blank">📄 Open PDF</a>
-              <a class="btn-primary" style="background:var(--blue);" href="learning_resources/robotics/arduino_basics.pdf" download>⬇️ Download</a>
-            </div>
-          </div>
-
-          <!-- RESOURCE 2: OHM'S LAW PDF -->
-          <div class="card" data-subj="physics">
-            <span class="res-badge" style="background:var(--amber-bg); color:#92400e;">PHYSICS • LAB WORKSHEET</span>
-            <h3>⚡ Ohm's Law ($V = I \times R$) &amp; Resistor Color Code Lab</h3>
-            <p>Step-by-step circuit calculation sheet for Class 8–10 students showing how voltage, current, and resistance protect LEDs and motors.</p>
-            <div class="res-actions">
-              <a class="btn-primary" href="learning_resources/physics/ohms_law_lab.pdf" target="_blank">📄 Open PDF</a>
-              <a class="btn-primary" style="background:var(--blue);" href="learning_resources/physics/ohms_law_lab.pdf" download>⬇️ Download</a>
-            </div>
-          </div>
-
-          <!-- RESOURCE 3: CODING SYNTAX PDF -->
-          <div class="card" data-subj="coding">
-            <span class="res-badge" style="background:#dcfce7; color:#15803d;">CODING • SYNTAX CHEAT-SHEET</span>
-            <h3>💻 Basic Coding Formulas &amp; Embedded C++ Syntax</h3>
-            <p>Quick reference card for variables, <code>if/else</code> sensor conditions, <code>for/while</code> loops, functions, and PWM control syntax.</p>
-            <div class="res-actions">
-              <a class="btn-primary" href="learning_resources/coding/coding_syntax_guide.pdf" target="_blank">📄 Open PDF</a>
-              <a class="btn-primary" style="background:var(--blue);" href="learning_resources/coding/coding_syntax_guide.pdf" download>⬇️ Download</a>
-            </div>
-          </div>
-
-          <!-- RESOURCE 4: MATHEMATICS VAULT -->
-          <div class="card" data-subj="maths">
-            <span class="res-badge">MATHEMATICS • FORMULA VAULT</span>
-            <h3>📐 Class 6–10 Applied Math &amp; Trigonometry Sheets</h3>
-            <p>Visual geometry, quadratic equations, and coordinate trigonometry worksheets linked to robotics trajectories. New PDFs &amp; PPTs added regularly.</p>
-            <div class="res-actions">
-              <a class="btn-wa" href="https://wa.me/919391362323?text=Hello%20Hari%20Pavan,%20please%20share%20the%20Class%206-10%20Maths%20Formula%20Sheet%20PDF." target="_blank">💬 Request Maths PDF on WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== PAGE 5: DEVELOPMENTS & GALLERY ==================== -->
-      <section id="page-developments" class="page-section">
-        <div class="sec-title">
-          <h2>Engineering Developments &amp; Hardware Milestones</h2>
-          <p>What we have built, tested, and deployed over the past 4 months at PixelActuate Hub</p>
-        </div>
-
-        <div class="dev-grid">
-          <div class="dev-card">
-            <span class="dev-badge">MILESTONE 01 • CURRICULUM</span>
-            <h3>Zero-Lab School Syllabus</h3>
-            <p>Mapped Class 6–10 CBSE/ICSE Physics &amp; Math chapters directly to portable microcontroller experiments—eliminating ₹4-lakh school lab expenses.</p>
-            <div class="prog-bar"><div class="prog-fill" style="width: 100%;"></div></div>
-          </div>
-
-          <div class="dev-card">
-            <span class="dev-badge">MILESTONE 02 • HARDWARE KITS</span>
-            <h3>4-Team Classroom Robotics Kits</h3>
-            <p>Standardized rugged prototyping kits with Arduino Uno/Nano, HC-SR04 ultrasonic sensors, IR modules, SG90 servos, and breadboard power rails.</p>
-            <div class="prog-bar"><div class="prog-fill" style="width: 100%;"></div></div>
-          </div>
-
-          <div class="dev-card">
-            <span class="dev-badge">MILESTONE 03 • AUTOMATION DEMO</span>
-            <h3>Smart Gate &amp; Conveyor Prototypes</h3>
-            <p>Engineered non-blocking embedded firmware (`millis()` interrupt-free loops) for instant sensor-to-servo desk demonstrations.</p>
-            <div class="prog-bar"><div class="prog-fill" style="width: 95%;"></div></div>
-          </div>
-
-          <div class="dev-card">
-            <span class="dev-badge">MILESTONE 04 • TUITION TRACK</span>
-            <h3>Visual Math &amp; Physics Modules</h3>
-            <p>Launched weekend &amp; online conceptual batches pairing board exam problem-solving with live sensor and circuit labs.</p>
-            <div class="prog-bar"><div class="prog-fill" style="width: 90%;"></div></div>
-          </div>
-        </div>
-
-        <!-- PROJECT & WORKSHOP PHOTO GALLERY -->
-        <div class="sec-title">
-          <h2>Hardware Prototypes &amp; Workshop Showcase</h2>
-          <p>Real classroom kits and working builds from PixelActuate Hub</p>
-        </div>
-        <div class="grid-3">
-          <div class="photo-card">
-            <div class="photo-slot">
-              <img src="gallery/smart_gate.jpg" alt="Automated Smart Gate Prototype" onerror="this.outerHTML='<span>📷 Upload gallery/smart_gate.jpg<br/>(Automated Smart Gate Desk Demo)</span>'" />
-            </div>
-            <div style="padding:1rem;">
-              <h4 style="color:var(--navy); font-size:0.98rem;">Automated Ultrasonic Smart Gate</h4>
-              <p style="font-size:0.84rem; color:var(--slate);">Week 4 capstone prototype combining Arduino Uno, IR/Ultrasonic detection, and SG90 servo actuation.</p>
-            </div>
-          </div>
-
-          <div class="photo-card">
-            <div class="photo-slot">
-              <img src="gallery/breadboard_kit.jpg" alt="4-Team Student Hardware Kit" onerror="this.outerHTML='<span>📷 Upload gallery/breadboard_kit.jpg<br/>(Classroom Breadboard &amp; Sensor Kit)</span>'" />
-            </div>
-            <div style="padding:1rem;">
-              <h4 style="color:var(--navy); font-size:0.98rem;">4-Team Classroom Hardware Kit</h4>
-              <p style="font-size:0.84rem; color:var(--slate);">Zero-soldering 5V breadboard modules designed for safe, rapid prototyping by Class 6–10 teams.</p>
-            </div>
-          </div>
-
-          <div class="photo-card">
-            <div class="photo-slot">
-              <img src="gallery/workshop_demo.jpg" alt="Hands-On Student Session" onerror="this.outerHTML='<span>📷 Upload gallery/workshop_demo.jpg<br/>(Student Circuit &amp; Coding Session)</span>'" />
-            </div>
-            <div style="padding:1rem;">
-              <h4 style="color:var(--navy); font-size:0.98rem;">Live Coding &amp; Sensor Calibration</h4>
-              <p style="font-size:0.84rem; color:var(--slate);">Students testing real-time threshold logic and verifying physical circuit connections.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== PAGE 6: ENQUIRY FORM & FOUNDER ==================== -->
-      <section id="page-enquiry" class="page-section">
-        <div class="sec-title">
-          <h2>Enquiry Form &amp; Founder Profile</h2>
-          <p>Submit your details below—we will call or WhatsApp you back with batch schedules and demo slots</p>
-        </div>
-
-        <div class="grid-2" style="margin-bottom: 1.5rem;">
-          <div class="card">
-            <h3>👨‍💻 Hari Pavan P — Founder &amp; Lead STEM Mentor</h3>
-            <p style="margin-bottom: 0.75rem;">
-              Automotive ADAS &amp; Embedded Systems Developer in the Mobility domain, passionate about bringing real-world engineering, robotics, physics, and mathematics to Class 6–10 students.
-            </p>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.85rem;">
-              <a class="btn-primary" style="background: #0a66c2;" href="https://www.linkedin.com/in/pixelvtziqeo/" target="_blank">🔗 View LinkedIn Profile</a>
-              <a class="btn-wa" href="https://wa.me/919391362323" target="_blank">💬 WhatsApp: +91 93913 62323</a>
-            </div>
-          </div>
-
-          <div class="card" style="background: var(--blue-bg); border-color: #7dd3fc;">
-            <h3>📞 Direct Contact Channels</h3>
-            <ul>
-              <li><strong>WhatsApp Only:</strong> +91 93913 62323</li>
-              <li><strong>Official Email:</strong> pixelactuate.edtech@gmail.com</li>
-              <li><strong>Location:</strong> Hyderabad, Telangana (On-Campus School Demos &amp; Online Classes across India)</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="form-wrap">
-          <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfMqyCJe11cvVplay5QmRNqliXJb7vz4bVzC-NEb9XRVOyGtQ/viewform?embedded=true" title="PixelActuate Hub Enquiry Form">Loading…</iframe>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- INSTITUTIONAL GOAL, VISION & MISSION SECTION RIGHT ABOVE FOOTER -->
-    <section class="gvm-band">
-      <div class="gvm-inner">
-        <div class="sec-title" style="margin-bottom: 0.5rem;">
-          <h2>Goal, Vision &amp; Mission</h2>
-          <p>Our commitment to accessible, industry-grade STEM literacy for every young learner</p>
-        </div>
-        <div class="gvm-grid">
-          <div class="gvm-card">
-            <h4>🎯 Our Goal</h4>
-            <p>To demystify modern futuristic technologies—Robotics, Industrial Automation, ADAS, and IoT—for Class 6–10 students at a fraction of conventional EdTech costs.</p>
-          </div>
-          <div class="gvm-card" style="border-top-color: var(--amber);">
-            <h4>🔭 Our Vision</h4>
-            <p>To cultivate a generation of confident young builders who understand how automated machines, sensors, and equations power the modern world—not merely textbook memorizers.</p>
-          </div>
-          <div class="gvm-card" style="border-top-color: var(--green);">
-            <h4>🚀 Our Mission</h4>
-            <p>To deliver pixel-detailed, hands-on engineering mentorship through zero-infrastructure school bootcamps, weekend labs, and visual Math &amp; Physics coaching.</p>
-          </div>
+          <div class="code" aria-label="The Arduino code controlling the gate">
+<span class="ln"><span class="k">long</span> d = readUltrasonicCM();    <span class="c">// d = <span data-g="dcode">70</span></span></span>
+<span class="ln hot"><span class="k">if</span> (d &lt;= TRIGGER_CM) {           <span class="c">// TRIGGER_CM = <span data-g="tcode">20</span></span></span>
+<span class="ln" data-g="lnOpen">  gateServo.write(<span class="n">90</span>);        <span class="c">// lift the barrier</span></span>
+<span class="ln" data-g="lnElse">} <span class="k">else</span> {</span>
+<span class="ln" data-g="lnClose">  gateServo.write(<span class="n">0</span>);         <span class="c">// keep it closed</span></span>
+<span class="ln">}</span></div>
         </div>
       </div>
-    </section>
-
-    <footer>
-      <strong>PixelActuate Hub — Concepts in Motion</strong><br />
-      Precision-Engineered Robotics, Automation, Physics &amp; Math Training • Class 6–10<br />
-      Founder: Hari Pavan P • WhatsApp: +91 93913 62323 • pixelactuate.edtech@gmail.com
-    </footer>
-  </div>
-
-  <!-- PIXELBOT ASSISTANT -->
-  <button class="bot-fab" onclick="toggleBot()">🤖 Ask PixelBot</button>
-  <div class="bot-box" id="botBox">
-    <div class="bot-top">
-      <strong>🤖 PixelBot Assistant</strong>
-      <button onclick="toggleBot()" style="background:none;border:none;color:#fff;cursor:pointer;">✕</button>
-    </div>
-    <div class="bot-msgs" id="botMsgs">
-      <div class="b-msg">Hi! Tap a topic below or fill out our Enquiry Form so we can call you back:</div>
-    </div>
-    <div class="bot-quick">
-      <button class="q-chip" onclick="askBot('bootcamp')">Year-End Bootcamp</button>
-      <button class="q-chip" onclick="askBot('school')">School Lab Cost</button>
-      <button class="q-chip" onclick="askBot('pdfs')">Free PDFs</button>
-      <button class="q-chip" onclick="askBot('form')">Enquiry Form</button>
+      <p class="device-note">This is the same Smart Gate we demo at the principal’s desk.</p>
     </div>
   </div>
+</section>
 
-  <script>
-    /* 1. PERIMETER SOLAR-SYSTEM ORBITING FORMULAS (KEEPS CENTER TEXT CLEAR) */
-    const orbitLayer = document.getElementById('orbitLayer');
-    const orbitData = [
-      { text: 'a² + b² = c²', cls: 'math', rx: 0.47, ry: 0.45, speed: 0.0020, angle: 0.0 },
-      { text: 'sin²θ + cos²θ = 1', cls: 'math', rx: 0.48, ry: 0.46, speed: 0.0018, angle: 1.2 },
-      { text: 'x = (-b ± √Δ)/2a', cls: 'math', rx: 0.46, ry: 0.44, speed: 0.0022, angle: 2.5 },
-      { text: 'A = πr²', cls: 'math', rx: 0.47, ry: 0.45, speed: 0.0019, angle: 3.8 },
-      { text: 'tanθ = sinθ/cosθ', cls: 'math', rx: 0.46, ry: 0.46, speed: 0.0021, angle: 5.0 },
-      { text: 'V = I × R', cls: 'phys', rx: 0.48, ry: 0.45, speed: 0.0019, angle: 0.5 },
-      { text: 'F = m × a', cls: 'phys', rx: 0.46, ry: 0.46, speed: 0.0023, angle: 1.8 },
-      { text: 'P = V × I', cls: 'phys', rx: 0.47, ry: 0.44, speed: 0.0020, angle: 3.1 },
-      { text: 'v = u + at', cls: 'phys', rx: 0.48, ry: 0.46, speed: 0.0017, angle: 4.3 },
-      { text: 'E = ½mv²', cls: 'phys', rx: 0.46, ry: 0.45, speed: 0.0021, angle: 5.6 },
-      { text: 'd = (v·t) / 2', cls: 'robo', rx: 0.47, ry: 0.46, speed: 0.0020, angle: 0.9 },
-      { text: 'Duty = (Ton/T)×100%', cls: 'robo', rx: 0.48, ry: 0.45, speed: 0.0016, angle: 2.1 },
-      { text: 'ω = 2πf', cls: 'robo', rx: 0.46, ry: 0.44, speed: 0.0024, angle: 3.4 },
-      { text: 'τ = r × F', cls: 'robo', rx: 0.47, ry: 0.46, speed: 0.0019, angle: 4.7 },
-      { text: 'PWM • ADAS • IoT', cls: 'robo', rx: 0.48, ry: 0.45, speed: 0.0021, angle: 5.9 }
-    ];
+<!-- ===================== Trust strip ===================== -->
+<section class="trust" aria-label="Why trust PixelActuate Hub">
+  <ul>
+    <li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 1.5v3.5M15 1.5v3.5M9 19v3.5M15 19v3.5M1.5 9h3.5M1.5 15h3.5M19 9h3.5M19 15h3.5"/></svg></span><span><b>Taught by a working engineer</b>ADAS &amp; embedded systems developer at Bosch</span></li>
+    <li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></svg></span><span><b>Award-winning in robotics</b>Winner, FIT.Fest 2025 Robotics Hackathon</span></li>
+    <li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2zM8 7h6"/></svg></span><span><b>Mapped to your syllabus</b>CBSE, ICSE and State, Class 6–10</span></li>
+    <li><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Safe and fully equipped</b>All kits provided, 5 V only, no soldering</span></li>
+  </ul>
+</section>
 
-    const orbitEls = orbitData.map(item => {
-      const el = document.createElement('div');
-      el.className = `orbit-pill ${item.cls}`;
-      el.textContent = item.text;
-      el.paused = false;
-      el.addEventListener('mouseenter', () => { el.paused = true; el.classList.add('glow'); });
-      el.addEventListener('mouseleave', () => { el.paused = false; el.classList.remove('glow'); });
-      el.addEventListener('touchstart', () => {
-        el.paused = true; el.classList.add('glow');
-        setTimeout(() => { el.paused = false; el.classList.remove('glow'); }, 1500);
-      }, { passive: true });
-      orbitLayer.appendChild(el);
-      return { el, data: item };
-    });
+<!-- ===================== Programs ===================== -->
+<section class="sec" id="programs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Programs</span>
+      <h2>Three ways to learn with us</h2>
+      <p>Run a bootcamp at your school, or enrol your child in a weekend or online batch.</p>
+    </div>
+    <div class="programs">
+      <article class="prog feature reveal">
+        <span class="tag">For schools</span>
+        <div class="pi o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+        <h3>RoboQuest school bootcamp</h3>
+        <p>A four-week robotics and automation sprint inside your computer lab. Students finish with a working smart gate and a co-signed certificate.</p>
+        <dl>
+          <div><dt>Who</dt><dd>Class 6–10, 12–16 per batch</dd></div>
+          <div><dt>When</dt><dd>Saturdays, 60 minutes</dd></div>
+          <div><dt>School cost</dt><dd>₹0 for hardware</dd></div>
+        </dl>
+        <a class="btn btn-primary btn-block" href="#bootcamp">See the 4-week plan</a>
+      </article>
+      <article class="prog reveal">
+        <div class="pi b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><path d="M7.8 16.2L12 9l6 2.5"/><circle cx="12" cy="9" r="2"/><path d="M18 11.5l2.5-2M18 11.5l2.5 2"/></svg></div>
+        <h3>Weekend robotics lab</h3>
+        <p>Small-group sessions where students wire circuits, write Arduino code and build sensor-driven projects step by step.</p>
+        <dl>
+          <div><dt>Who</dt><dd>Class 6–10, beginners welcome</dd></div>
+          <div><dt>Where</dt><dd>Hyderabad and online</dd></div>
+          <div><dt>You need</dt><dd>Nothing, kits provided</dd></div>
+        </dl>
+        <a class="btn btn-outline btn-block" href="https://wa.me/919391362323?text=Hello%20Hari%20Pavan%2C%20please%20share%20weekend%20robotics%20lab%20timings%20and%20fees." target="_blank" rel="noopener">Ask for timings</a>
+      </article>
+      <article class="prog reveal">
+        <div class="pi g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4M5 9h6M8 6v6M14 17h6"/></svg></div>
+        <h3>Maths &amp; Physics mentorship</h3>
+        <p>Concept-first coaching for board exams. Every tough chapter is paired with a visual or hands-on experiment so it sticks.</p>
+        <dl>
+          <div><dt>Who</dt><dd>Class 6–10</dd></div>
+          <div><dt>Format</dt><dd>Weekend and online batches</dd></div>
+          <div><dt>Focus</dt><dd>Concepts, then exam practice</dd></div>
+        </dl>
+        <a class="btn btn-outline btn-block" href="https://wa.me/919391362323?text=Hello%20Hari%20Pavan%2C%20please%20share%20Maths%20and%20Physics%20batch%20timings%20and%20fees." target="_blank" rel="noopener">Ask for batches</a>
+      </article>
+    </div>
+  </div>
+</section>
 
-    function animateOrbits() {
-      const cx = window.innerWidth / 2;
-      const cy = window.innerHeight / 2;
-      orbitEls.forEach(obj => {
-        if (!obj.el.paused) obj.data.angle += obj.data.speed;
-        const x = cx + Math.cos(obj.data.angle) * (window.innerWidth * obj.data.rx) - 45;
-        const y = cy + Math.sin(obj.data.angle) * (window.innerHeight * obj.data.ry) - 14;
-        obj.el.style.transform = `translate(${x}px, ${y}px)`;
-      });
-      requestAnimationFrame(animateOrbits);
-    }
-    animateOrbits();
+<!-- ===================== For schools / parents / students ===================== -->
+<section class="sec alt" id="schools">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Who it’s for</span>
+      <h2>Built for principals, parents and students</h2>
+      <p>Choose who you are to see what PixelActuate Hub does for you.</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="Audience">
+      <button role="tab" id="t-pr" aria-controls="p-pr" aria-selected="true">Principals &amp; teachers</button>
+      <button role="tab" id="t-pa" aria-controls="p-pa" aria-selected="false" tabindex="-1">Parents</button>
+      <button role="tab" id="t-st" aria-controls="p-st" aria-selected="false" tabindex="-1">Students</button>
+    </div>
 
-    /* 2. NAVIGATION DRAWER & DISTINCT PAGE SWITCHING */
-    function toggleDrawer(open) {
-      document.getElementById('sideDrawer').classList.toggle('open', open);
-      document.getElementById('drawerBackdrop').style.display = open ? 'block' : 'none';
-    }
-    function goPage(pageKey) {
-      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-      document.getElementById('page-' + pageKey).classList.add('active');
-      document.querySelectorAll('[data-page]').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-page') === pageKey);
-      });
-      toggleDrawer(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    <div class="aud" role="tabpanel" id="p-pr" aria-labelledby="t-pr">
+      <div><h3>A robotics programme with no lab to build and no kits to buy.</h3><p>We run the complete four-week bootcamp in your existing computer lab, aligned to the Physics and Maths chapters your students are studying right now.</p></div>
+      <ul class="ticks">
+        <li><span><b>No hardware investment</b>We bring every microcontroller, sensor, motor, breadboard and wire.</span></li>
+        <li><span><b>Fits the timetable</b>One 60-minute session each Saturday, usually the last period or activity slot.</span></li>
+        <li><span><b>Mapped to your syllabus</b>Every build reinforces a specific chapter. See the syllabus map below.</span></li>
+        <li><span><b>Your school’s name on it</b>Certificates are co-signed by the principal and our founder, with your seal.</span></li>
+      </ul>
+    </div>
+    <div class="aud" role="tabpanel" id="p-pa" aria-labelledby="t-pa" hidden>
+      <div><h3>Your child learns why the formulas work by building something that moves.</h3><p>Alongside school bootcamps, we run weekend and online batches for Class 6–10 Maths, Physics and Robotics.</p></div>
+      <ul class="ticks">
+        <li><span><b>Safe by design</b>Every circuit runs on low-voltage 5 V USB power. No mains electricity, no soldering irons.</span></li>
+        <li><span><b>Small batches</b>12–16 students in teams of 3–4, so every child wires and codes.</span></li>
+        <li><span><b>Helps in exams, not a distraction</b>Builds reinforce electricity, sound, ratios, angles and trigonometry.</span></li>
+        <li><span><b>A real engineer as mentor</b>Your child learns from someone who builds vehicle safety systems for a living.</span></li>
+      </ul>
+    </div>
+    <div class="aud" role="tabpanel" id="p-st" aria-labelledby="t-st" hidden>
+      <div><h3>Stop memorising. Build a robot that reacts to the real world.</h3><p>You’ll wire circuits, write Arduino code and finish with a smart gate that opens by itself when a car drives up.</p></div>
+      <ul class="ticks">
+        <li><span><b>Every week, you build more</b>From lighting one LED to a full sensor-driven automated barrier.</span></li>
+        <li><span><b>Real parts, real code</b>Arduino Uno, HC-SR04 ultrasonic sensors, IR modules and SG90 servo motors.</span></li>
+        <li><span><b>See the maths move</b>Angles become servo positions. <span class="fx">d = v × t ÷ 2</span> becomes a distance sensor.</span></li>
+        <li><span><b>Try it right now</b><a href="#labs">Play with the four live labs</a> before your first session.</span></li>
+      </ul>
+    </div>
 
-    /* 3. SYLLABUS & RESOURCE FILTERS */
-    function filterSyllabus(tag, btn) {
-      btn.parentElement.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('#syllabusTable tbody tr').forEach(row => {
-        const tags = row.getAttribute('data-tags');
-        row.style.display = (tag === 'ALL' || tags.includes(tag)) ? '' : 'none';
-      });
-    }
-    function filterResources(subj, btn) {
-      btn.parentElement.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('#resourceGrid .card').forEach(card => {
-        card.style.display = (subj === 'ALL' || card.getAttribute('data-subj') === subj) ? '' : 'none';
-      });
-    }
+    <h3 class="steps-title reveal">How a school partnership works</h3>
+    <ol class="steps reveal">
+      <li><span class="when">10 minutes</span><h3>Desk demo for the principal</h3><p>We bring the working Smart Gate to your office and share the four-week student circular.</p></li>
+      <li><span class="when">By Friday</span><h3>Students sign up</h3><p>Interested students register through their class teacher. We form a batch of 12–16 in four hardware teams.</p></li>
+      <li><span class="when">4 Saturdays</span><h3>Bootcamp and showcase</h3><p>Students build in your lab, demonstrate their smart gates and graduate with co-signed certificates.</p></li>
+    </ol>
+    <div class="actions">
+      <a class="btn btn-primary" href="https://wa.me/919391362323?text=Hello%20Hari%20Pavan%2C%20I%27d%20like%20to%20book%20a%20free%2010-minute%20PixelActuate%20Hub%20demo%20at%20our%20school." target="_blank" rel="noopener">Book the 10-minute demo</a>
+      <button class="btn btn-outline" type="button" id="printProposal">Print a 1-page proposal</button>
+    </div>
+  </div>
+</section>
 
-    /* 4. SWIPEABLE SCIENTIST QUOTE CLOUDS */
-    const scientists = [
-      {
-        name: 'Nikola Tesla — Pioneer of Alternating Current & Electromagnetism',
-        quote: '“The present is theirs; the future, for which I really worked, is mine.” — True understanding begins when students build and test real electrical circuits.',
-        img: 'scientists/tesla.jpg',
-        fallback: 'TESLA'
-      },
-      {
-        name: 'Srinivasa Ramanujan — Mathematical Genius',
-        quote: '“An equation means nothing to me unless it expresses a thought of God.” — We train students to see beauty and logic inside every algebraic and geometric pattern.',
-        img: 'scientists/ramanujan.jpg',
-        fallback: 'RAMANUJAN'
-      },
-      {
-        name: 'Dr. A.P.J. Abdul Kalam — Aerospace Scientist & People’s President',
-        quote: '“Dream, dream, dream. Dreams transform into thoughts and thoughts result in action.” — Hands-on science empowers young innovators to build for the nation.',
-        img: 'scientists/kalam.jpg',
-        fallback: 'DR. KALAM'
-      },
-      {
-        name: 'Joseph Engelberger — Father of Industrial Robotics',
-        quote: '“If you can automate repetitive tasks with intelligence, you free human minds to invent.” — Students learn the core Sense–Compute–Actuate robotics loop.',
-        img: 'scientists/engelberger.jpg',
-        fallback: 'ROBOTICS'
-      }
-    ];
-    let qIdx = 0;
-    function renderQuote() {
-      const s = scientists[qIdx];
-      document.getElementById('sciAvatar').innerHTML =
-        `<img src="${s.img}" alt="${s.name}" onerror="this.outerHTML='<span style=\\'color:#fbbf24;font-family:monospace;font-weight:bold;font-size:0.8rem;\\'>${s.fallback}</span>'" />`;
-      document.getElementById('sciQuote').innerText = s.quote;
-      document.getElementById('sciName').innerText = s.name;
-      const dots = document.getElementById('quoteDots');
-      dots.innerHTML = scientists.map((_, i) => `<span class="dot ${i === qIdx ? 'active' : ''}" onclick="qIdx=${i};renderQuote()"></span>`).join('');
-    }
-    function nextQuote() { qIdx = (qIdx + 1) % scientists.length; renderQuote(); }
-    function prevQuote() { qIdx = (qIdx - 1 + scientists.length) % scientists.length; renderQuote(); }
-    renderQuote();
+<!-- ===================== Bootcamp ===================== -->
+<section class="sec" id="bootcamp">
+  <div class="wrap camp">
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:2rem">
+        <span class="eyebrow">RoboQuest bootcamp</span>
+        <h2>Four Saturdays from first LED to smart gate</h2>
+        <p>Each 60-minute session builds on the last. Week 4 ends with a working automated barrier and a showcase.</p>
+      </div>
+      <ol class="weeks">
+        <li class="week reveal"><span class="wn">Week<b>1</b></span><div><h3>Circuit foundations and logic</h3><p>Current flow, breadboard wiring, resistors and LED control. Students see Ohm’s law limit real current.</p></div></li>
+        <li class="week reveal"><span class="wn">Week<b>2</b></span><div><h3>Touchless sensors and alerts</h3><p>Ultrasonic echo timing and IR obstacle detection, building a proximity alarm.</p></div></li>
+        <li class="week reveal"><span class="wn">Week<b>3</b></span><div><h3>Robotic motion and actuation</h3><p>PWM signals and precise micro-servo control, turning angles from maths class into movement.</p></div></li>
+        <li class="week reveal"><span class="wn">Week<b>4</b></span><div><h3>Smart city finale</h3><p>Teams combine sensor and servo into an automated emergency barrier, demonstrate it and receive certificates.</p></div></li>
+      </ol>
+    </div>
+    <aside class="poster-card reveal" aria-label="Bootcamp poster">
+      <button class="poster-btn" type="button" id="posterOpen" aria-label="Open the full bootcamp poster">
+        <img src="assets/img/roboquest-poster-thumb.jpg" alt="RoboQuest 4-week robotics bootcamp poster" width="600" height="849" loading="lazy" />
+        <span>Tap to enlarge</span>
+      </button>
+      <div class="row">
+        <a class="btn btn-primary btn-sm" href="assets/docs/PixelActuate-RoboQuest-Poster.pdf" download>Download PDF</a>
+        <button class="btn btn-outline btn-sm" type="button" id="posterShare">Share poster</button>
+      </div>
+      <p>Print-ready A4. Share it on school WhatsApp groups.</p>
+    </aside>
+  </div>
+</section>
 
-    let touchStartX = 0;
-    const qBox = document.getElementById('quoteBox');
-    qBox.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX, { passive: true });
-    qBox.addEventListener('touchend', e => {
-      const dx = e.changedTouches[0].screenX - touchStartX;
-      if (dx < -40) nextQuote();
-      if (dx > 40) prevQuote();
-    });
+<dialog class="lightbox" id="posterBox" aria-label="Bootcamp poster">
+  <img src="assets/img/roboquest-poster.jpg" alt="RoboQuest 4-week robotics bootcamp poster, full size" loading="lazy" />
+  <div class="lb-bar">
+    <a class="btn btn-primary btn-sm" href="assets/docs/PixelActuate-RoboQuest-Poster.pdf" download>Download PDF</a>
+    <form method="dialog"><button class="btn btn-outline btn-sm" style="background:#fff;color:#13233F">Close</button></form>
+  </div>
+</dialog>
 
-    /* 5. LAB 1: JOYSTICK PICK-AND-PLACE ROBOTIC ARM */
-    let gripX = 135, gripY = 95, joyVX = 0, joyVY = 0;
-    let crateX = 85, crateY = 122, holding = false, delivered = 0;
-    const joyBase = document.getElementById('joyBase');
-    const joyStick = document.getElementById('joyStick');
-    let draggingJoy = false;
+<!-- ===================== Syllabus map ===================== -->
+<section class="sec alt" id="syllabus">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Syllabus map</span>
+      <h2>Every build maps to a chapter</h2>
+      <p>Filter by subject or class to see which NCERT/CBSE chapter each experiment reinforces.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter syllabus">
+      <button class="chip" aria-pressed="true" data-f="all">All</button>
+      <button class="chip" aria-pressed="false" data-f="phy">Physics</button>
+      <button class="chip" aria-pressed="false" data-f="mat">Maths</button>
+      <button class="chip" aria-pressed="false" data-f="c67">Class 6–7</button>
+      <button class="chip" aria-pressed="false" data-f="c8">Class 8</button>
+      <button class="chip" aria-pressed="false" data-f="c910">Class 9–10</button>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="map" id="mapTable">
+        <thead><tr><th scope="col">Class</th><th scope="col">Chapter</th><th scope="col">What students build</th></tr></thead>
+        <tbody>
+          <tr data-t="phy c67"><td>6–7</td><td><span class="subj phy">Physics</span><span class="ch">Electricity and circuits</span></td><td>Breadboard LED switching, open and closed circuits, series and parallel current tests</td></tr>
+          <tr data-t="mat c67"><td>6–7</td><td><span class="subj mat">Maths</span><span class="ch">Angles and mensuration</span></td><td>Programming exact 0°–180° servo angles and tracing perimeter paths</td></tr>
+          <tr data-t="phy c8"><td>8</td><td><span class="subj phy">Physics</span><span class="ch">Sound and echo</span></td><td>An HC-SR04 ultrasonic rangefinder that measures distance from the speed of sound: <span class="fx">d = v × t ÷ 2</span></td></tr>
+          <tr data-t="mat c8"><td>8</td><td><span class="subj mat">Maths</span><span class="ch">Linear equations and ratios</span></td><td>Mapping sensor readings (0–1023) to real distances and trigger thresholds</td></tr>
+          <tr data-t="phy c910"><td>9–10</td><td><span class="subj phy">Physics</span><span class="ch">Ohm’s law and electromagnetism</span></td><td>Choosing safe resistor values with <span class="fx">V = I × R</span> and controlling motor speed with PWM</td></tr>
+          <tr data-t="mat c910"><td>9–10</td><td><span class="subj mat">Maths</span><span class="ch">Trigonometry and coordinate geometry</span></td><td>Two-link robot arm kinematics and projectile range calculations</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-    function handleJoyMove(clientX, clientY) {
-      const rect = joyBase.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      let dx = clientX - cx, dy = clientY - cy;
-      const maxR = 34, dist = Math.hypot(dx, dy);
-      if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-      joyStick.style.left = (32 + dx) + 'px';
-      joyStick.style.top = (32 + dy) + 'px';
-      joyVX = (dx / maxR) * 3.2;
-      joyVY = (dy / maxR) * 3.2;
-    }
-    function resetJoyKnob() {
-      draggingJoy = false; joyVX = 0; joyVY = 0;
-      joyStick.style.left = '32px'; joyStick.style.top = '32px';
-    }
-    joyBase.addEventListener('mousedown', e => { draggingJoy = true; handleJoyMove(e.clientX, e.clientY); });
-    window.addEventListener('mousemove', e => { if (draggingJoy) handleJoyMove(e.clientX, e.clientY); });
-    window.addEventListener('mouseup', resetJoyKnob);
-    joyBase.addEventListener('touchstart', e => { draggingJoy = true; handleJoyMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    window.addEventListener('touchmove', e => { if (draggingJoy) handleJoyMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    window.addEventListener('touchend', resetJoyKnob);
+<!-- ===================== Labs ===================== -->
+<section class="sec" id="labs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Live labs</span>
+      <h2>Try what students build, right in your browser</h2>
+      <p>Four simulations of real classroom builds. They work on phones too.</p>
+    </div>
 
-    function toggleGripper() {
-      const btn = document.getElementById('gripBtn');
-      const clawL = document.getElementById('clawL'), clawR = document.getElementById('clawR');
-      if (!holding) {
-        const dist = Math.hypot(gripX - (crateX + 10), (gripY + 12) - (crateY + 10));
-        if (dist < 26) {
-          holding = true; btn.innerText = '🖐️ RELEASE CRATE'; btn.style.background = '#f59e0b';
-          clawL.setAttribute('x2', '-7'); clawR.setAttribute('x2', '7');
-        } else {
-          document.getElementById('armTelemetry').innerText = 'MOVE CLOSER TO GREEN CRATE FIRST!';
-          return;
-        }
-      } else {
-        holding = false; btn.innerText = '🤏 GRAB CRATE'; btn.style.background = '#0284c7';
-        clawL.setAttribute('x2', '-12'); clawR.setAttribute('x2', '12');
-        crateY = 122;
-        if (crateX >= 190 && crateX <= 255) { delivered++; crateX = 75 + Math.random() * 55; }
-      }
-      document.getElementById('armTelemetry').innerText =
-        `GRIPPER: ${holding ? 'CLOSED (HOLDING)' : 'OPEN'} | DELIVERED: ${delivered}`;
-    }
+    <div class="lab-tabs" role="tablist" aria-label="Labs">
+      <button role="tab" id="lt-arm" aria-controls="lab-arm" aria-selected="true"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.5"/><path d="M7.8 16.2L12 9l6 2.5"/><circle cx="12" cy="9" r="2"/><path d="M18 11.5l2.5-2M18 11.5l2.5 2"/></svg></span><span>Robot arm<small>Robotics</small></span></button>
+      <button role="tab" id="lt-proj" aria-controls="lab-proj" aria-selected="false" tabindex="-1"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20c4-14 12-14 18 0"/><circle cx="17" cy="11" r="1.8" fill="currentColor"/></svg></span><span>Projectile<small>Maths</small></span></button>
+      <button role="tab" id="lt-ohm" aria-controls="lab-ohm" aria-selected="false" tabindex="-1"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><span>LED circuit<small>Physics</small></span></button>
+      <button role="tab" id="lt-code" aria-controls="lab-code" aria-selected="false" tabindex="-1"><span class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span>Gate firmware<small>Coding</small></span></button>
+    </div>
 
-    function resetArmGame() {
-      gripX = 135; gripY = 95; crateX = 85; crateY = 122; holding = false;
-      document.getElementById('gripBtn').innerText = '🤏 GRAB CRATE';
-      document.getElementById('gripBtn').style.background = '#0284c7';
-      document.getElementById('armTelemetry').innerText = `GRIPPER: OPEN | DELIVERED: ${delivered}`;
-    }
+    <!-- Lab: robot arm -->
+    <div class="lab" role="tabpanel" id="lab-arm" aria-labelledby="lt-arm">
+      <div>
+        <h3>Pick-and-place robot arm</h3>
+        <p>Steer the gripper over the green crate, grab it, carry it to the orange drop zone and release. Both joint angles are calculated with the same trigonometry industrial robots use (inverse kinematics).</p>
+        <div class="joy-row">
+          <div class="joy" id="joy" tabindex="0" role="application" aria-label="Joystick. Arrow keys move the gripper, Enter grabs or releases."><div class="knob" id="knob"></div></div>
+          <div class="joy-btns">
+            <button class="btn btn-primary btn-sm" id="gripBtn" type="button">Grab crate</button>
+            <button class="btn btn-outline btn-sm" id="armReset" type="button">Reset arm</button>
+          </div>
+        </div>
+        <div class="readout" id="armOut" aria-live="polite"></div>
+        <p class="hint">Keyboard: focus the joystick, then use the arrow keys and Enter.</p>
+      </div>
+      <div class="device"><div class="device-body">
+        <svg viewBox="0 0 340 190" aria-label="Robot arm simulation">
+          <rect x="0" y="168" width="340" height="22" fill="#14264A"/>
+          <rect x="248" y="160" width="76" height="8" rx="2" fill="#E2711D"/>
+          <text x="286" y="152" fill="#F7B267" font-size="11" text-anchor="middle" font-family="Figtree, sans-serif">Drop zone</text>
+          <rect x="40" y="146" width="44" height="22" rx="4" fill="#24375A" stroke="#7FB8F0"/>
+          <rect id="crate" x="120" y="146" width="22" height="22" rx="3" fill="#2FBF84" stroke="#fff" stroke-width="1.5"/>
+          <line id="link1" x1="62" y1="146" x2="100" y2="80" stroke="#DCE6F2" stroke-width="10" stroke-linecap="round"/>
+          <line id="link2" x1="100" y1="80" x2="160" y2="100" stroke="#9FB0C7" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="62" cy="146" r="7" fill="#E2711D"/>
+          <circle id="elbow" cx="100" cy="80" r="6" fill="#E2711D"/>
+          <g id="grip" transform="translate(160 100)">
+            <rect x="-11" y="-4" width="22" height="8" rx="3" fill="#E2711D"/>
+            <line id="clawL" x1="-8" y1="4" x2="-13" y2="16" stroke="#7FB8F0" stroke-width="3" stroke-linecap="round"/>
+            <line id="clawR" x1="8" y1="4" x2="13" y2="16" stroke="#7FB8F0" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <text id="angTxt" x="12" y="22" fill="#9FB0C7" font-size="11" font-family="JetBrains Mono, monospace">shoulder 0°  elbow 0°</text>
+        </svg>
+      </div></div>
+    </div>
 
-    setInterval(() => {
-      if (joyVX !== 0 || joyVY !== 0) {
-        gripX = Math.max(65, Math.min(255, gripX + joyVX));
-        gripY = Math.max(30, Math.min(122, gripY + joyVY));
-      }
-      if (holding) { crateX = gripX - 10; crateY = gripY + 8; }
-      const elbowX = (47 + gripX) / 2 - 12;
-      const elbowY = Math.min(gripY, 120) - 32;
-      document.getElementById('armLink1').setAttribute('x2', elbowX);
-      document.getElementById('armLink1').setAttribute('y2', elbowY);
-      document.getElementById('armLink2').setAttribute('x1', elbowX);
-      document.getElementById('armLink2').setAttribute('y1', elbowY);
-      document.getElementById('armLink2').setAttribute('x2', gripX);
-      document.getElementById('armLink2').setAttribute('y2', gripY);
-      document.getElementById('elbowJoint').setAttribute('cx', elbowX);
-      document.getElementById('elbowJoint').setAttribute('cy', elbowY);
-      document.getElementById('gripperHead').setAttribute('transform', `translate(${gripX}, ${gripY})`);
-      document.getElementById('payloadBox').setAttribute('x', crateX);
-      document.getElementById('payloadBox').setAttribute('y', crateY);
-    }, 30);
+    <!-- Lab: projectile -->
+    <div class="lab" role="tabpanel" id="lab-proj" aria-labelledby="lt-proj" hidden>
+      <div>
+        <h3>Hit the target at 180 m</h3>
+        <p>Choose a launch angle and speed, then launch. The range follows <span class="fx">R = v² × sin 2θ ÷ g</span>, with g = 9.8 m/s².</p>
+        <div class="ctl"><label for="ang">Launch angle θ <output id="angO">30°</output></label><input type="range" id="ang" min="15" max="75" value="30" /></div>
+        <div class="ctl"><label for="vel">Launch speed v <output id="velO">40 m/s</output></label><input type="range" id="vel" min="25" max="55" value="40" /></div>
+        <button class="btn btn-primary btn-sm" id="launch" type="button" style="margin-bottom:1rem">Launch</button>
+        <div class="readout" id="projOut" aria-live="polite"></div>
+      </div>
+      <div class="device"><div class="device-body">
+        <svg viewBox="0 0 340 190" aria-label="Projectile path">
+          <g stroke="#1F335A"><line x1="20" y1="40" x2="330" y2="40"/><line x1="20" y1="80" x2="330" y2="80"/><line x1="20" y1="120" x2="330" y2="120"/></g>
+          <line x1="20" y1="160" x2="330" y2="160" stroke="#5E6C82" stroke-width="2"/>
+          <g fill="#7F93B0" font-size="10" font-family="JetBrains Mono, monospace" text-anchor="middle"><text x="20" y="176">0</text><text x="107.5" y="176">100</text><text x="195" y="176">200</text><text x="282.5" y="176">300 m</text></g>
+          <rect x="170" y="155" width="15" height="5" rx="1" fill="#2FBF84"/>
+          <path d="M177.5 155 v-18 l10 5 -10 5" fill="#2FBF84" opacity=".9"/>
+          <path id="traj" d="" fill="none" stroke="#E2711D" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <circle id="ball" cx="20" cy="160" r="6" fill="#7FB8F0"/>
+        </svg>
+      </div></div>
+    </div>
 
-    /* 6. LAB 2: MATH PROJECTILE SIMULATOR */
-    function updateProjectile() {
-      const deg = parseFloat(document.getElementById('angSlider').value);
-      const v = parseFloat(document.getElementById('velSlider').value);
-      document.getElementById('angTxt').innerText = deg + '°';
-      document.getElementById('velTxt').innerText = v + ' m/s';
-      const rad = deg * Math.PI / 180, g = 9.8;
-      const range = (v * v * Math.sin(2 * rad)) / g;
-      const maxH = (v * v * Math.sin(rad) * Math.sin(rad)) / (2 * g);
-      const endX = Math.min(260, 25 + range);
-      const midX = (25 + endX) / 2;
-      const ctrlY = Math.max(10, 125 - maxH * 1.4);
-      document.getElementById('trajPath').setAttribute('d', `M 25 125 Q ${midX} ${ctrlY} ${endX} 125`);
-      document.getElementById('projDot').setAttribute('cx', endX);
-      const hit = Math.abs(range - 180) <= 12;
-      const out = document.getElementById('projReadout');
-      out.style.color = hit ? '#15803d' : '#0f172a';
-      out.innerText = `Range R = ${range.toFixed(1)} m | ${hit ? '🎯 TARGET HIT!' : 'Adjust angle/speed to hit 180m'}`;
-    }
+    <!-- Lab: Ohm's law -->
+    <div class="lab" role="tabpanel" id="lab-ohm" aria-labelledby="lt-ohm" hidden>
+      <div>
+        <h3>Keep the LED safe with Ohm’s law</h3>
+        <p>An LED uses about 2 V itself, so the resistor sees only what’s left: <span class="fx">I = (V − 2) ÷ R</span>. A standard LED is safe up to about 20 mA.</p>
+        <button class="btn btn-sm" id="sw" type="button" style="background:var(--red);border-color:var(--red);color:#fff;margin-bottom:1rem">Switch is off</button>
+        <div class="ctl"><label for="vS">Supply voltage V <output id="vO">5 V</output></label><input type="range" id="vS" min="1" max="12" value="5" /></div>
+        <div class="ctl"><label for="rS">Resistor R <output id="rO">220 Ω</output></label><input type="range" id="rS" min="50" max="1000" step="10" value="220" /></div>
+        <div class="readout" id="ohmOut" aria-live="polite"></div>
+      </div>
+      <div class="device"><div class="device-body">
+        <svg viewBox="0 0 340 190" aria-label="LED circuit">
+          <path d="M60 50 H290 V140 H60 Z" fill="none" stroke="#5E6C82" stroke-width="3"/>
+          <rect x="44" y="72" width="32" height="46" rx="5" fill="#24375A" stroke="#E2711D" stroke-width="2"/>
+          <text x="60" y="92" fill="#F7B267" font-size="11" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">+</text>
+          <text id="vLbl" x="60" y="108" fill="#F7B267" font-size="11" text-anchor="middle" font-family="JetBrains Mono, monospace">5V</text>
+          <rect x="140" y="128" width="56" height="24" rx="4" fill="#C9A26B"/>
+          <g stroke="#6B4A1E" stroke-width="5"><line x1="152" y1="128" x2="152" y2="152"/><line x1="164" y1="128" x2="164" y2="152"/><line x1="176" y1="128" x2="176" y2="152"/></g>
+          <text id="rLbl" x="168" y="170" fill="#C9D6E6" font-size="11" text-anchor="middle" font-family="JetBrains Mono, monospace">220 Ω</text>
+          <circle id="halo" cx="290" cy="95" r="28" fill="#2FBF84" opacity="0"/>
+          <circle id="led" cx="290" cy="95" r="13" fill="#24375A" stroke="#C9D6E6" stroke-width="2"/>
+          <rect x="128" y="44" width="40" height="12" fill="#0E1C36"/>
+          <circle cx="128" cy="50" r="4" fill="#fff"/><circle cx="168" cy="50" r="4" fill="#fff"/>
+          <line id="blade" x1="128" y1="50" x2="162" y2="26" stroke="#FF8A7E" stroke-width="3.5" stroke-linecap="round"/>
+          <text id="iLbl" x="170" y="105" fill="#fff" font-size="15" font-weight="700" text-anchor="middle" font-family="JetBrains Mono, monospace">0 mA</text>
+        </svg>
+      </div></div>
+    </div>
 
-    /* 7. LAB 3: PHYSICS OHM'S LAW */
-    let swOn = false;
-    function toggleSwitch() {
-      swOn = !swOn;
-      const btn = document.getElementById('swBtn'), blade = document.getElementById('bladeLine');
-      btn.style.background = swOn ? '#16a34a' : '#dc2626';
-      btn.innerText = swOn ? 'SWITCH: CLOSED (ON)' : 'SWITCH: OPEN (OFF)';
-      blade.setAttribute('y2', swOn ? '25' : '10');
-      blade.setAttribute('stroke', swOn ? '#22c55e' : '#ef4444');
-      calcOhm();
-    }
-    function calcOhm() {
-      const V = parseFloat(document.getElementById('vSlide').value);
-      const R = parseFloat(document.getElementById('rSlide').value);
-      document.getElementById('vTxt').innerText = V + ' V';
-      document.getElementById('rTxt').innerText = R + ' Ω';
-      const out = document.getElementById('ohmOut'), halo = document.getElementById('ledHalo'), bulb = document.getElementById('ledBulb');
-      if (!swOn) { out.innerText = 'I = 0.0 mA | Circuit Open'; halo.setAttribute('opacity', '0'); bulb.setAttribute('fill', '#334155'); return; }
-      const mA = (V / R) * 1000;
-      if (mA > 35) {
-        out.innerText = `I = ${mA.toFixed(1)} mA | ⚠️ HIGH CURRENT! Increase R`;
-        halo.setAttribute('fill', '#ef4444'); halo.setAttribute('opacity', '0.75'); bulb.setAttribute('fill', '#ef4444');
-      } else {
-        out.innerText = `I = ${mA.toFixed(1)} mA | LED Glowing Safely`;
-        halo.setAttribute('fill', '#22c55e'); halo.setAttribute('opacity', Math.min(0.85, mA / 28).toFixed(2)); bulb.setAttribute('fill', '#4ade80');
-      }
-    }
+    <!-- Lab: firmware -->
+    <div class="lab" role="tabpanel" id="lab-code" aria-labelledby="lt-code" hidden>
+      <div>
+        <h3>The real Smart Gate firmware</h3>
+        <p>This is the complete Arduino sketch behind the Week 4 build. Change <code>TRIGGER_CM</code> in the code and the gate at the top of this page follows your new rule.</p>
+        <div class="ctl"><label for="codeSlider">Car distance <output id="codeDO">45 cm</output></label><input type="range" id="codeSlider" min="5" max="70" value="45" /></div>
+        <div class="readout" id="codeOut" aria-live="polite"></div>
+        <div class="actions" style="margin-top:1rem"><button class="btn btn-outline btn-sm" type="button" id="copySketch">Copy the code</button></div>
+        <p class="hint">Wiring: HC-SR04 trig → pin 3, echo → pin 2. SG90 servo signal → pin 9. Buzzer → pin 8.</p>
+      </div>
+      <div class="device"><div class="device-body" style="padding:0">
+<div class="code" style="margin:0;border-radius:0;padding:1rem 0" id="sketch"><span class="ln"><span class="k">#include</span> <span class="s">&lt;Servo.h&gt;</span></span>
+<span class="ln"> </span>
+<span class="ln"><span class="k">const int</span> TRIG_PIN   = <span class="n">3</span>;</span>
+<span class="ln"><span class="k">const int</span> ECHO_PIN   = <span class="n">2</span>;</span>
+<span class="ln"><span class="k">const int</span> BUZZER_PIN = <span class="n">8</span>;</span>
+<span class="ln"><span class="k">const int</span> SERVO_PIN  = <span class="n">9</span>;</span>
+<span class="ln"><span class="k">const int</span> TRIGGER_CM = <input type="number" id="thresh" value="20" min="5" max="65" aria-label="Trigger distance in centimetres" />;  <span class="c">// edit me: 5–65</span></span>
+<span class="ln"> </span>
+<span class="ln">Servo gateServo;</span>
+<span class="ln"><span class="k">unsigned long</span> lastCheck = <span class="n">0</span>;</span>
+<span class="ln"> </span>
+<span class="ln"><span class="k">long</span> readUltrasonicCM() {</span>
+<span class="ln">  digitalWrite(TRIG_PIN, LOW);  delayMicroseconds(<span class="n">2</span>);</span>
+<span class="ln">  digitalWrite(TRIG_PIN, HIGH); delayMicroseconds(<span class="n">10</span>);</span>
+<span class="ln">  digitalWrite(TRIG_PIN, LOW);</span>
+<span class="ln">  <span class="k">long</span> us = pulseIn(ECHO_PIN, HIGH, <span class="n">30000</span>); <span class="c">// 0 if no echo</span></span>
+<span class="ln">  <span class="k">return</span> us * <span class="n">0.0343</span> / <span class="n">2</span>;  <span class="c">// d = v × t ÷ 2</span></span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln"><span class="k">void</span> setup() {</span>
+<span class="ln">  pinMode(TRIG_PIN, OUTPUT);</span>
+<span class="ln">  pinMode(ECHO_PIN, INPUT);</span>
+<span class="ln">  pinMode(BUZZER_PIN, OUTPUT);</span>
+<span class="ln">  gateServo.attach(SERVO_PIN);</span>
+<span class="ln">  gateServo.write(<span class="n">0</span>);</span>
+<span class="ln">}</span>
+<span class="ln"> </span>
+<span class="ln"><span class="k">void</span> loop() {</span>
+<span class="ln">  <span class="k">if</span> (millis() - lastCheck &lt; <span class="n">60</span>) <span class="k">return</span>; <span class="c">// no delay()</span></span>
+<span class="ln">  lastCheck = millis();</span>
+<span class="ln">  <span class="k">long</span> d = readUltrasonicCM();</span>
+<span class="ln hot">  <span class="k">if</span> (d &gt; <span class="n">0</span> &amp;&amp; d &lt;= TRIGGER_CM) {</span>
+<span class="ln" id="cO1">    gateServo.write(<span class="n">90</span>);           <span class="c">// lift barrier</span></span>
+<span class="ln" id="cO2">    digitalWrite(BUZZER_PIN, HIGH);</span>
+<span class="ln" id="cElse">  } <span class="k">else</span> {</span>
+<span class="ln" id="cC1">    gateServo.write(<span class="n">0</span>);            <span class="c">// close barrier</span></span>
+<span class="ln" id="cC2">    digitalWrite(BUZZER_PIN, LOW);</span>
+<span class="ln">  }</span>
+<span class="ln">}</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
 
-    /* 8. LAB 4: ROBOTICS SMART GATE + LIVE FIRMWARE THRESHOLD */
-    let triggerThreshold = 20;
-    function toggleCodePanel() {
-      const p = document.getElementById('codePanel');
-      p.style.display = p.style.display === 'block' ? 'none' : 'block';
-    }
-    function updateThreshold(val) {
-      triggerThreshold = Math.max(5, Math.min(65, parseInt(val) || 20));
-      document.getElementById('trigLbl').innerText = triggerThreshold;
-      moveGate();
-    }
-    function moveGate() {
-      const d = parseInt(document.getElementById('gateSlider').value);
-      document.getElementById('dTxt').innerText = d + ' cm';
-      const cx = 65 + ((d - 5) / 65) * 140;
-      document.getElementById('roboCar').setAttribute('transform', `translate(${cx}, 82)`);
-      const arm = document.getElementById('gateArm'), out = document.getElementById('gOut');
-      if (d <= triggerThreshold) {
-        arm.setAttribute('transform', 'rotate(-78 36 68)');
-        out.innerText = `✅ GATE OPEN (90°) • Triggered at ≤ ${triggerThreshold} cm`;
-      } else {
-        arm.setAttribute('transform', 'rotate(0 36 68)');
-        out.innerText = `🚧 GATE CLOSED (0°) • Waiting for ≤ ${triggerThreshold} cm`;
-      }
-    }
+<!-- ===================== Certificate ===================== -->
+<section class="sec alt" id="certificate">
+  <div class="wrap cert-grid">
+    <div class="reveal">
+      <div class="sec-head" style="margin-bottom:1.75rem">
+        <span class="eyebrow">Certificate</span>
+        <h2>A certificate your school signs too</h2>
+        <p>Every graduate gets a certificate co-signed by the principal and our founder. Type a name to preview one.</p>
+      </div>
+      <label class="field"><span>Student name</span><input id="cName" type="text" placeholder="Aarav Sharma" autocomplete="off" maxlength="40" /></label>
+      <label class="field"><span>School name</span><input id="cSchool" type="text" placeholder="St. Mary’s High School" autocomplete="off" maxlength="60" /></label>
+    </div>
+    <div class="cert reveal" aria-live="polite">
+      <img src="assets/img/logo-mark.jpg" alt="" width="66" height="66" loading="lazy" />
+      <div class="org">PixelActuate Hub, Applied STEM Initiative</div>
+      <h3>Certificate of Practical Excellence</h3>
+      <p>Awarded to</p>
+      <div class="who" id="cNameOut">Student name</div>
+      <p>of <b id="cSchoolOut">Partner school</b> for wiring, coding and demonstrating an automated ultrasonic smart gate in the four-week RoboQuest Robotics &amp; Automation Bootcamp.</p>
+      <div class="sigs"><div>Principal, with school seal</div><div>Hari Pavan P, Founder</div></div>
+    </div>
+  </div>
+</section>
 
-    /* 9. CERTIFICATE LIVE PREVIEWER */
-    function updateCert() {
-      const st = document.getElementById('certStudent').value.trim();
-      const sc = document.getElementById('certSchool').value.trim();
-      document.getElementById('certStudentOut').innerText = st || '[ Student Name ]';
-      document.getElementById('certSchoolOut').innerText = sc || '[ Partner School Name ]';
-    }
+<!-- ===================== Builds ===================== -->
+<section class="sec" id="builds">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Hardware</span>
+      <h2>What students actually build with</h2>
+      <p>The kit, the wiring and the system behind the Week 4 capstone.</p>
+    </div>
+    <div class="builds">
+      <figure class="build reveal"><div class="pic"><img src="gallery/breadboard_kit.jpg" alt="Breadboard, LEDs, resistors, buzzer and jumper wires" loading="lazy" /></div>
+        <figcaption><b>Each team’s kit</b>Breadboard, LEDs, resistors, buzzer and jumper wires, plus an Arduino Uno and a servo. Nothing to solder.</figcaption></figure>
+      <figure class="build reveal"><div class="pic"><img src="gallery/workshop_demo.jpg" alt="Wiring diagram: Arduino Uno connected to an HC-SR04 sensor and a servo" loading="lazy" /></div>
+        <figcaption><b>Week 4 wiring</b>Arduino Uno, HC-SR04 ultrasonic sensor and SG90 servo: the same circuit as the firmware lab.<small>Diagram: ArduinoGetStarted.com</small></figcaption></figure>
+      <figure class="build reveal"><div class="pic"><img src="gallery/smart_gate.jpg" alt="System diagram: a sensor detects the car and a controller opens the gate" loading="lazy" /></div>
+        <figcaption><b>Smart gate system</b>Sense, compute, actuate: the sensor spots the car and the controller lifts the barrier.</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-    /* 10. PIXELBOT */
-    function toggleBot() {
-      const b = document.getElementById('botBox');
-      b.style.display = b.style.display === 'block' ? 'none' : 'block';
-    }
-    function askBot(k) {
-      const box = document.getElementById('botMsgs');
-      const data = {
-        bootcamp: ['Tell me about the Year-End Bootcamp', 'It is a 4-week hands-on Robotics & Automation sprint for Class 6–10 covering circuits, sensors, servo motors, and a Smart City finale.'],
-        school: ['What does it cost a school?', '₹0 school infrastructure cost! We bring all hardware kits and issue co-signed certificates.'],
-        pdfs: ['Where are the free PDFs?', 'Tap "Learning Resources" in the menu to view and download Arduino, Ohm’s Law, Coding Syntax, and Maths sheets.'],
-        form: ['How do I request a callback?', 'Tap "Enquiry & Founder" in the Engineering Dashboard to submit our quick Google Form, or WhatsApp +91 93913 62323.']
-      };
-      box.innerHTML += `<div class="u-msg">${data[k][0]}</div><div class="b-msg">${data[k][1]}</div>`;
-      box.scrollTop = box.scrollHeight;
-    }
-  </script>
+<!-- ===================== Resources ===================== -->
+<section class="sec alt" id="resources">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Free resources</span>
+      <h2>Study material we use in class</h2>
+      <p>Hand-picked guides, each credited to its original author.</p>
+    </div>
+    <div class="chips" role="group" aria-label="Filter resources">
+      <button class="chip" aria-pressed="true" data-r="all">All</button>
+      <button class="chip" aria-pressed="false" data-r="robotics">Robotics &amp; coding</button>
+      <button class="chip" aria-pressed="false" data-r="physics">Physics</button>
+      <button class="chip" aria-pressed="false" data-r="maths">Maths</button>
+      <button class="chip" aria-pressed="false" data-r="poster">Posters</button>
+    </div>
+    <div class="res-list">
+      <article class="res" data-subj="poster">
+        <div class="ri" style="background:var(--orange-soft);color:var(--orange-ink)">A4</div>
+        <div><h3>RoboQuest bootcamp poster</h3><p>The four-week plan, batch details and contact, ready to print or forward.</p><div class="meta">1 page, print-ready. By PixelActuate Hub</div></div>
+        <div class="res-actions"><a class="btn btn-primary btn-sm" href="assets/docs/PixelActuate-RoboQuest-Poster.pdf" download>Download</a></div>
+      </article>
+      <article class="res" data-subj="robotics">
+        <div class="ri" style="background:var(--blue-soft);color:var(--blue)">PDF</div>
+        <div><h3>Arduino for beginners</h3><p>What an Arduino Uno is, its pins, the IDE and how to start a first project.</p><div class="meta">32 pages, 2 MB. By Andrew Miller, Makerspaces.com</div></div>
+        <div class="res-actions"><a class="btn btn-outline btn-sm" href="learning_resources/robotics/arduino_basics.pdf" target="_blank" rel="noopener">Open</a><a class="btn btn-primary btn-sm" href="learning_resources/robotics/arduino_basics.pdf" download>Download</a></div>
+      </article>
+      <article class="res" data-subj="robotics">
+        <div class="ri" style="background:var(--blue-soft);color:var(--blue)">PDF</div>
+        <div><h3>Arduino lesson book</h3><p>A lesson-by-lesson Arduino course with circuits and code for each project.</p><div class="meta">79 pages, 18 MB (best on Wi-Fi). By DFRobot</div></div>
+        <div class="res-actions"><a class="btn btn-outline btn-sm" href="learning_resources/coding/coding_syntax_guide.pdf" target="_blank" rel="noopener">Open</a><a class="btn btn-primary btn-sm" href="learning_resources/coding/coding_syntax_guide.pdf" download>Download</a></div>
+      </article>
+      <article class="res" data-subj="physics">
+        <div class="ri" style="background:var(--orange-soft);color:var(--orange-ink)">PDF</div>
+        <div><h3>Electricity and magnetism formula sheet</h3><p>Current, resistance, Ohm’s law, Kirchhoff’s rules and magnetic force on two pages.</p><div class="meta">2 pages, 165 KB. By coddy.tech</div></div>
+        <div class="res-actions"><a class="btn btn-outline btn-sm" href="learning_resources/physics/ohms_law_lab.pdf" target="_blank" rel="noopener">Open</a><a class="btn btn-primary btn-sm" href="learning_resources/physics/ohms_law_lab.pdf" download>Download</a></div>
+      </article>
+      <article class="res" data-subj="maths">
+        <div class="ri" style="background:var(--green-soft);color:var(--green)">Σ</div>
+        <div><h3>Class 6–10 applied maths sheets</h3><p>Geometry, quadratics and coordinate trigonometry worksheets linked to robotics problems.</p><div class="meta">Shared on WhatsApp</div></div>
+        <div class="res-actions"><a class="btn btn-wa btn-sm" href="https://wa.me/919391362323?text=Hello%20Hari%20Pavan%2C%20please%20share%20the%20Class%206-10%20maths%20sheets." target="_blank" rel="noopener">Request on WhatsApp</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Founder ===================== -->
+<section class="sec" id="founder">
+  <div class="wrap">
+    <div class="founder">
+      <figure class="photo reveal" style="margin:0">
+        <img src="assets/img/hari-pavan.jpg" alt="Hari Pavan P holding his robotics competition winner and technology debate runner-up trophies" width="640" height="640" loading="lazy" />
+        <figcaption><b>FIT.Fest 2025:</b> Robotics Hackathon winner and Technical Debate runner-up</figcaption>
+      </figure>
+      <div class="reveal">
+        <span class="eyebrow">Meet your mentor</span>
+        <h2>Hari Pavan P</h2>
+        <div class="role">Founder and lead STEM mentor</div>
+        <p>Hari is an ADAS and embedded-systems developer at Bosch with more than four years of experience in C/C++ firmware, edge AI and autonomous robotics. He started PixelActuate Hub to give Class 6–10 students what he wished he’d had in school: the chance to build the machines behind the formulas.</p>
+        <ul class="creds">
+          <li><b>Winner</b>FIT.Fest 2025 Robotics Hackathon, 6-DoF robot arm pick-and-place</li>
+          <li><b>Runner-up</b>FIT.Fest 2025 Technical Debate on edge vs cloud computing</li>
+          <li><b>Runner-up</b>Bosch AI-Kindle Hackathon 2026</li>
+          <li><b>National awardee</b>IndiaSkills</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://hari1930.github.io/" target="_blank" rel="noopener">View full profile</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/pixelvtziqeo/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="mvv reveal">
+      <div><h4>Our goal</h4><p>Make robotics, automation and AI understandable to every Class 6–10 student, at a fraction of usual EdTech costs.</p></div>
+      <div><h4>Our vision</h4><p>A generation of confident young builders who know how sensors, machines and equations run the modern world.</p></div>
+      <div><h4>Our mission</h4><p>Hands-on engineering mentorship through zero-infrastructure school bootcamps, weekend labs and visual Maths and Physics coaching.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Quotes ===================== -->
+<section class="sec alt" id="voices" aria-label="Quotes from great scientists">
+  <div class="wrap">
+    <div class="quote reveal" id="quote">
+      <div class="face"><img id="qImg" src="scientists/kalam.jpg" alt="" loading="lazy" /></div>
+      <div><blockquote id="qText"></blockquote><cite id="qWho"></cite></div>
+    </div>
+    <div class="q-ctl">
+      <button class="icon-btn" id="qPrev" aria-label="Previous quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <div class="q-dots" id="qDots"></div>
+      <button class="icon-btn" id="qNext" aria-label="Next quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal"><span class="eyebrow">FAQ</span><h2>Questions from principals and parents</h2></div>
+    <div class="faq-wrap reveal">
+      <details class="faq"><summary>Does the school need to buy kits, sensors or laptops?</summary><p>No. We bring every microcontroller, breadboard, sensor, motor and jumper kit. We only use 4 computers in your existing lab, one per team, for 60 minutes on Saturday.</p></details>
+      <details class="faq"><summary>How does a 4-week bootcamp fit around exams?</summary><p>Sessions are 60 minutes on Saturdays, usually in the last period or activity slot, and finish in four weeks. The builds reinforce Physics (electricity, sound) and Maths (ratios, angles, trigonometry) chapters.</p></details>
+      <details class="faq"><summary>Is the electronics safe for Class 6–10?</summary><p>Yes. Every circuit runs on low-voltage 5 V DC USB power. There are no mains connections and no soldering irons.</p></details>
+      <details class="faq"><summary>Who teaches the sessions?</summary><p>Our founder, Hari Pavan P, an ADAS and embedded-systems developer at Bosch, leads the sessions.</p></details>
+      <details class="faq"><summary>Do students need any coding experience?</summary><p>No. Week 1 starts from lighting a single LED. Students learn Arduino code step by step as they build.</p></details>
+      <details class="faq"><summary>How do parents join weekend or online classes?</summary><p>Fill in the enquiry form below, or message us on WhatsApp at +91 93913 62323 for batch timings and fees.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Contact ===================== -->
+<section class="sec alt" id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Book a demo or ask a question</h2>
+      <p class="lede" style="margin-top:.9rem;font-size:1.12rem">Fill in the form and we’ll call or WhatsApp you back with demo slots and batch timings. Prefer to chat now? Message us directly.</p>
+      <ul class="c-list">
+        <li><span class="ci"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span><span><small>WhatsApp (messages only)</small><a href="https://wa.me/919391362323" target="_blank" rel="noopener">+91 93913 62323</a></span></li>
+        <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>Email</small><a href="mailto:pixelactuate.edtech@gmail.com">pixelactuate.edtech@gmail.com</a></span></li>
+        <li><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span><small>Where we teach</small><span class="v">Hyderabad schools, and online across India</span></span></li>
+      </ul>
+      <a class="btn btn-wa" href="https://wa.me/919391362323?text=Hello%20Hari%20Pavan%2C%20I%20visited%20PixelActuate%20Hub%20and%20want%20to%20enquire." target="_blank" rel="noopener">Message us on WhatsApp</a>
+    </div>
+    <div class="form-box reveal">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfMqyCJe11cvVplay5QmRNqliXJb7vz4bVzC-NEb9XRVOyGtQ/viewform?embedded=true" title="PixelActuate Hub enquiry form" loading="lazy">Loading the form…</iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ===================== Footer ===================== -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top"><img src="assets/img/logo-mark.jpg" alt="" width="44" height="44" loading="lazy" /><span><b>PixelActuate Hub</b><small>Concepts in Motion</small></span></a>
+        <p style="margin-top:1rem;max-width:38ch">Hands-on robotics, automation, Physics and Maths for Class 6–10. Based in Hyderabad, Telangana.</p>
+      </div>
+      <div><h4>Learn</h4><ul><li><a href="#programs">Programs</a></li><li><a href="#bootcamp">RoboQuest bootcamp</a></li><li><a href="#labs">Live labs</a></li><li><a href="#resources">Free resources</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="#founder">Founder</a></li><li><a href="https://hari1930.github.io/" target="_blank" rel="noopener">Hari’s profile</a></li><li><a href="#faq">FAQ</a></li><li><button class="linkish" type="button" id="qrOpen">QR code to share</button></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="https://wa.me/919391362323" target="_blank" rel="noopener">WhatsApp +91 93913 62323</a></li><li><a href="mailto:pixelactuate.edtech@gmail.com">pixelactuate.edtech@gmail.com</a></li><li><a href="https://www.linkedin.com/in/pixelvtziqeo/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span>© <span id="yr">2026</span> PixelActuate Hub. Designed and built by Hari Pavan P.</span><span class="kbd-hint">Shortcuts: <kbd>/</kbd> PixelBot · <kbd>T</kbd> theme · <kbd>F</kbd> formulas</span></div>
+  </div>
+</footer>
+
+<dialog class="sheet" id="qrDlg">
+  <h3>Scan to open PixelActuate Hub</h3>
+  <p class="muted" style="margin:0;font-size:.95rem">Share with principals, teachers and parents.</p>
+  <img class="qr-img" src="assets/img/qr-site.svg" alt="QR code for hari1930.github.io/PixelActuate_Hub" />
+  <form method="dialog"><button class="btn btn-primary btn-block">Close</button></form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ===================== PixelBot ===================== -->
+<button class="bot-fab" id="botFab" type="button" aria-expanded="false" aria-controls="bot"><span class="pulse"></span><img src="assets/img/logo-mark.jpg" alt="" /><span class="t">Ask PixelBot</span></button>
+<section class="bot" id="bot" role="dialog" aria-label="PixelBot chat assistant">
+  <header class="bot-head">
+    <img src="assets/img/logo-mark.jpg" alt="" />
+    <div><b>PixelBot</b><small id="botMode"><i></i>Online · voice ready</small></div>
+    <div class="bot-tools">
+      <button type="button" id="botVoice" aria-pressed="false" title="Read answers aloud" aria-label="Read answers aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+      <button type="button" id="botReset" title="New chat" aria-label="Start a new chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+      <button type="button" id="botClose" title="Close" aria-label="Close PixelBot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </header>
+  <div class="bot-log" id="botLog" aria-live="polite"></div>
+  <div class="bot-sugg" id="botSugg"></div>
+  <form class="bot-form" id="botForm" autocomplete="off">
+    <button type="button" class="mic" id="botMic" aria-label="Speak your question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button>
+    <input id="botInput" type="text" placeholder="Ask about classes, robotics, Ohm’s law…" aria-label="Type your question" maxlength="500" />
+    <button type="submit" class="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+  </form>
+  <div class="bot-foot">PixelBot can make mistakes. For admissions, confirm on WhatsApp.</div>
+</section>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/labs.js" defer></script>
+<script src="assets/js/pixelbot.js" defer></script>
 </body>
 </html>
